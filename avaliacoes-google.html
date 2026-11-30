@@ -286,12 +286,13 @@
       <span><strong style="color:var(--gold);">Bônus do caixa — só 5★ novas:</strong> <span id="fiveStarProgressText">—</span></span>
     </div>
     <p class="muted-small" style="margin:2px 0 0;">Conta só avaliações <strong>5 estrelas</strong> que entraram no mês — é o número pra decidir o bônus. Ao contrário da "Meta do mês" acima (que é o líquido, com entradas e saídas), esse número nunca cai: se uma 5★ já contada for removida do Google depois, ela continua valendo pro bônus daquele mês.</p>
+    <div id="fiveStarTierHost" style="margin-top:6px;"></div>
     <div class="chart-wrap" id="fiveStarChartHost" style="margin-top:6px;"></div>
     <div class="table-wrap" style="margin-top:10px;">
       <table id="fiveStarHistoryTable">
-        <thead><tr><th>Mês</th><th>5★ novas (bônus)</th></tr></thead>
+        <thead><tr><th>Mês</th><th>Total no mês</th><th>5★ novas (bônus)</th></tr></thead>
         <tbody id="fiveStarHistoryBody">
-          <tr class="empty-row"><td colspan="2">Nenhum dado ainda.</td></tr>
+          <tr class="empty-row"><td colspan="3">Nenhum dado ainda.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1247,9 +1248,10 @@
     var byMonth = {}, order = [];
     series.forEach(function(s){
       var mk = monthKey(s.weekStart);
-      if (!byMonth[mk]){ byMonth[mk] = {month: mk, total: 0, incomplete: false, hasData: false}; order.push(mk); }
+      if (!byMonth[mk]){ byMonth[mk] = {month: mk, total: 0, incomplete: false, hasData: false, netTotal: 0, hasNet: false}; order.push(mk); }
       if (s.five5 === null){ byMonth[mk].incomplete = true; }
       else { byMonth[mk].total += s.five5; byMonth[mk].hasData = true; }
+      if (s.delta !== null){ byMonth[mk].netTotal += s.delta; byMonth[mk].hasNet = true; }
     });
     var seen = {};
     return order.filter(function(mk){
@@ -1271,6 +1273,24 @@
     var d = new Date(Number(parts[0]), Number(parts[1])-1, 1);
     var label = d.toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
     return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  // faixas do bônus do caixa, por avaliações 5★ novas no mês (travadas — ver
+  // computeFiveStarSeries acima): 20–34 = meta 1 (R$40), 35+ = meta final (R$80).
+  var FIVE_STAR_BONUS_TIERS = [
+    {min:20, max:34, value:40, label:"Meta 1"},
+    {min:35, max:null, value:80, label:"Meta final"}
+  ];
+  function computeFiveStarBonusTier(total){
+    var current = null;
+    FIVE_STAR_BONUS_TIERS.forEach(function(t){
+      if (total >= t.min && (t.max === null || total <= t.max)) current = t;
+    });
+    var next = null;
+    for (var i=0;i<FIVE_STAR_BONUS_TIERS.length;i++){
+      if (total < FIVE_STAR_BONUS_TIERS[i].min){ next = FIVE_STAR_BONUS_TIERS[i]; break; }
+    }
+    return {current: current, next: next};
   }
 
   function renderFiveStarChart(){
@@ -1309,19 +1329,37 @@
     textEl.textContent = cur.total + (cur.total===1 ? " avaliação 5★ nova" : " avaliações 5★ novas") + " em " + monthName +
       (cur.incomplete ? " (parcial — tem semana este mês sem detalhamento por nota ainda)" : "");
 
+    var tierHost = document.getElementById("fiveStarTierHost");
+    if (tierHost){
+      var tierInfo = computeFiveStarBonusTier(cur.total);
+      var tierPillClass = tierInfo.current ? "good" : "neutral";
+      var tierText;
+      if (tierInfo.current && !tierInfo.next){
+        tierText = "Bônus de " + fmtMoney(tierInfo.current.value) + " garantido (" + tierInfo.current.label + " batida) ✓";
+      } else if (tierInfo.current && tierInfo.next){
+        tierText = "Bônus de " + fmtMoney(tierInfo.current.value) + " garantido (" + tierInfo.current.label + ") — faltam " + (tierInfo.next.min - cur.total) + " avaliações 5★ pra " + tierInfo.next.label + " (" + fmtMoney(tierInfo.next.value) + ")";
+      } else if (tierInfo.next){
+        tierText = "Ainda sem bônus — faltam " + (tierInfo.next.min - cur.total) + " avaliações 5★ pra " + tierInfo.next.label + " (" + fmtMoney(tierInfo.next.value) + ")";
+      } else {
+        tierText = "—";
+      }
+      tierHost.innerHTML = '<span class="pill ' + tierPillClass + '">' + esc(tierText) + '</span>';
+    }
+
     renderFiveStarChart();
 
     var body = document.getElementById("fiveStarHistoryBody");
     var hist = computeMonthlyFiveStarHistory();
     if (!hist.length){
-      body.innerHTML = '<tr class="empty-row"><td colspan="2">Nenhum dado ainda.</td></tr>';
+      body.innerHTML = '<tr class="empty-row"><td colspan="3">Nenhum dado ainda.</td></tr>';
       return;
     }
     body.innerHTML = hist.map(function(h){
       var valueHtml = !h.hasData
         ? '— <span class="muted-small">(sem detalhamento)</span>'
         : (h.total + (h.incomplete ? ' <span class="muted-small">(parcial)</span>' : ''));
-      return '<tr><td>'+esc(monthLabel(h.month))+'</td><td>'+valueHtml+'</td></tr>';
+      var totalHtml = !h.hasNet ? '—' : ((h.netTotal>=0?'+':'')+h.netTotal);
+      return '<tr><td>'+esc(monthLabel(h.month))+'</td><td>'+totalHtml+'</td><td>'+valueHtml+'</td></tr>';
     }).join("");
   }
 
