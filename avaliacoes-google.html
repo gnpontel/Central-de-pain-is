@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Avaliações Google</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,11 +219,12 @@
     <span class="eyebrow" id="restName">Rango do Chef</span>
     <h1>Avaliações Google</h1>
     <p class="sub">Contagem semanal de avaliações do Perfil da Empresa no Google, usada para calcular a bonificação do time de caixa.</p>
-    <p class="muted-small" style="margin:6px 0 0;"><span class="version-pill">v1.8</span><span id="lastUpdated">—</span></p>
+    <p class="muted-small" style="margin:6px 0 0;"><span class="version-pill">v1.10</span><span id="lastUpdated">—</span></p>
   </header>
 
   <div class="tabbar">
     <button class="tabbtn active" id="tabBtnPainel" type="button">Painel</button>
+    <button class="tabbtn" id="tabBtnBonus" type="button">Bônus de Caixa</button>
     <button class="tabbtn" id="tabBtnComentarios" type="button">Comentários</button>
   </div>
 
@@ -281,21 +283,8 @@
     <div class="chart-wrap" id="goalChartHost" style="margin-top:2px;"></div>
   </div>
 
-  <div class="callout" id="bonusFiveStarCallout" style="flex-direction:column; align-items:stretch; border-color:var(--gold);">
-    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
-      <span><strong style="color:var(--gold);">Bônus do caixa — só 5★ novas:</strong> <span id="fiveStarProgressText">—</span></span>
-    </div>
-    <p class="muted-small" style="margin:2px 0 0;">Conta só avaliações <strong>5 estrelas</strong> que entraram no mês — é o número pra decidir o bônus. Ao contrário da "Meta do mês" acima (que é o líquido, com entradas e saídas), esse número nunca cai: se uma 5★ já contada for removida do Google depois, ela continua valendo pro bônus daquele mês.</p>
-    <div id="fiveStarTierHost" style="margin-top:6px;"></div>
-    <div class="chart-wrap" id="fiveStarChartHost" style="margin-top:6px;"></div>
-    <div class="table-wrap" style="margin-top:10px;">
-      <table id="fiveStarHistoryTable">
-        <thead><tr><th>Mês</th><th>Total no mês</th><th>5★ novas (bônus)</th></tr></thead>
-        <tbody id="fiveStarHistoryBody">
-          <tr class="empty-row"><td colspan="3">Nenhum dado ainda.</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="callout" style="justify-content:flex-start;">
+    <span><strong>Bônus do caixa:</strong> o acompanhamento completo (5★ do mês e por período, pra atualizar o quadro da parede) agora está na aba <strong style="color:var(--gold);">Bônus de Caixa</strong>.</span>
   </div>
 
   <div class="callout" id="mapsCallout">
@@ -347,6 +336,53 @@
         </tbody>
       </table>
     </div>
+  </div>
+  </div>
+
+  <div id="viewBonus" hidden>
+  <div class="callout" style="flex-direction:column; align-items:stretch; border-color:var(--gold);">
+    <span class="muted-small" style="text-transform:uppercase; letter-spacing:.06em; font-weight:600; color:var(--ink-muted);">Regra do bônus do caixa</span>
+    <span>Conta só avaliações <strong>5 estrelas</strong> novas no mês — contagem travada (não cai se a avaliação sumir do Google depois).</span>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:2px;">
+      <span class="pill neutral">20 a 34 avaliações 5★ = R$ 40</span>
+      <span class="pill neutral">35 ou mais = R$ 80</span>
+      <span class="pill neutral">menos de 20 = sem bônus</span>
+    </div>
+  </div>
+
+  <div class="callout" id="bonusFiveStarCallout" style="flex-direction:column; align-items:stretch; border-color:var(--gold);">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+      <span><strong style="color:var(--gold);">Este mês:</strong> <span id="fiveStarProgressText">—</span></span>
+    </div>
+    <p class="muted-small" style="margin:2px 0 0;">Ao contrário da "Meta do mês" da aba Painel (que é o líquido, com entradas e saídas), esse número nunca cai: se uma 5★ já contada for removida do Google depois, ela continua valendo pro bônus daquele mês.</p>
+    <div id="fiveStarTierHost" style="margin-top:6px;"></div>
+    <div class="chart-wrap" id="fiveStarChartHost" style="margin-top:6px;"></div>
+    <div class="table-wrap" style="margin-top:10px;">
+      <table id="fiveStarHistoryTable">
+        <thead><tr><th>Mês</th><th>Avaliações 5★</th></tr></thead>
+        <tbody id="fiveStarHistoryBody">
+          <tr class="empty-row"><td colspan="2">Nenhum dado ainda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Acompanhamento por período do mês</h2>
+    <p class="hint">Pra atualizar o quadro da parede do escritório toda semana: quantas 5★ novas entraram em cada período do mês (dia 1–7, 8–14, 15–21, 22 ao fim). O crédito vai pro período em que a avaliação foi encontrada na checagem, mesmo que o cliente tenha postado em outro dia.</p>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span class="muted-small">Mês:</span>
+      <span id="dayRangeMonthSelectHost"></span>
+    </div>
+    <div class="table-wrap" style="margin-top:4px;">
+      <table id="dayRangeTable">
+        <thead><tr><th>Período</th><th>5★ no período</th><th>Acumulado no mês</th><th>Status</th></tr></thead>
+        <tbody id="dayRangeBody">
+          <tr class="empty-row"><td colspan="4">Nenhum dado ainda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted-small" id="dayRangeFootnote" style="margin-top:4px;"></p>
   </div>
   </div>
 
@@ -756,19 +792,35 @@
       "weekEnd": "2026-12-13",
       "weekStart": "2026-12-07",
       "id": "2026-12-07"
+    },
+    {
+      "avgRating": 4.5,
+      "loggedAt": "2026-12-14T13:29:56.000Z",
+      "loggedBy": "Claude (verificação manual)",
+      "ratingBreakdown": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "totalReviews": 389,
+      "weekEnd": "2026-12-20",
+      "weekStart": "2026-12-14",
+      "id": "2026-12-14"
     }
   ],
   "googleStats": {
     "dist": {
-      "1": 33,
+      "1": 34,
       "2": 4,
       "3": 10,
       "4": 8,
       "5": 333
     },
-    "rating": 4.6,
-    "totalReviews": 388,
-    "updatedAt": "2026-12-09T23:11:14.000Z"
+    "rating": 4.5,
+    "totalReviews": 389,
+    "updatedAt": "2026-12-14T13:29:56.000Z"
   },
   "comments": [
     {
@@ -852,7 +904,7 @@
       "author": "Christiane Almeida",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
-      "lastSeenAt": "2026-12-09T23:11:14.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "",
@@ -872,7 +924,7 @@
       "author": "•dead inside",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
-      "lastSeenAt": "2026-12-09T23:11:14.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Comida super saborosa , comprem sem medo! Tudo sempre bem fresco e no ponto perfeito! E o atendimento nem se fala, super atenciosos.❤️",
@@ -892,7 +944,7 @@
       "author": "eduarda vier",
       "dateText": "Há 7 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
-      "lastSeenAt": "2026-12-09T23:11:14.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Comida maravilhosa, bem temperada e chegou quentinha, atendimento excepcional e entrega SENSACIONAL, super educado e chegou antes do prazo estabelecido! Vou pedir mais vezes com toda certeza",
@@ -902,11 +954,21 @@
       "author": "Giovana Moschem",
       "dateText": "Há 4 dias (em 02/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
-      "lastSeenAt": "2026-12-06T23:55:00.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 1,
       "status": "active",
       "text": "Erraram o pedido diversos dias consecutivos. Mandaram faltando item, item trocado e pedido de outra pessoa. No pedido de outra pessoa, solicitamos a entrega novamente e exigiram a TROCA. Espero que não tenham reutilizado a comida, já aberta, para outra ocasião.",
       "id": "giovana-moschem"
+    },
+    {
+      "author": "Giulia Görgen",
+      "dateText": "Há 3 dias (em 11/12)",
+      "firstSeenAt": "2026-12-14T13:29:56.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
+      "rating": 1,
+      "status": "active",
+      "text": "Ontem a noite eu e meu namorado pedimos duas a la minutas de alcatra. Não havíamos comido nada o dia inteiro. Na madrugada de hoje acordamos muito mal, vomitamos muito e tivemos diarreia até de tarde. Estamos com forte dor de cabeça. Meu namorado teve febre de 38 graus e eu estou com dores no corpo. Não conseguimos ir trabalhar. Me desculpem mas isso é um erro grave, não se brinca com intoxicação alimentar, além de termos sido prejudicados de diversas formas. Não fomos ao hospital pois nem estávamos conseguindo levantar da cama, somente para ir ao banheiro, e por não ter o laudo médico o ifood não reembolsou o valor. Aguardo uma solução por parte de vocês.",
+      "id": "giulia-gorgen"
     },
     {
       "author": "Guilherme Ribeiro",
@@ -952,7 +1014,7 @@
       "author": "Jade Paola Viafore Lock",
       "dateText": "Há 5 dias (em 01/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
-      "lastSeenAt": "2026-12-06T23:55:00.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Comida caseira amei super recomendo",
@@ -1082,7 +1144,7 @@
       "author": "Maura de Souza",
       "dateText": "Há 4 dias (em 02/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
-      "lastSeenAt": "2026-12-06T23:55:00.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Muito bom. Excelente atendimento!!",
@@ -1122,7 +1184,7 @@
       "author": "Núbia Azevedo",
       "dateText": "Há 5 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
-      "lastSeenAt": "2026-12-09T23:11:14.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Comida quentinha fresquinha, entrega no prazo, embalagem muito caprichada, parabéns!!!",
@@ -1202,7 +1264,7 @@
       "author": "Tiene De oliveira Rebello",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
-      "lastSeenAt": "2026-12-09T23:11:14.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Comida otima caseira super recomendo Entrega rápido e ágil chegou no tempo certo",
@@ -1222,15 +1284,15 @@
       "author": "Yuri França",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
-      "lastSeenAt": "2026-12-09T23:11:14.000Z",
+      "lastSeenAt": "2026-12-14T13:29:56.000Z",
       "rating": 5,
       "status": "active",
       "text": "Comida maravilhosa e caseira super recomendo entrega rápido e ágil entregadores educados!!",
       "id": "yuri-franca"
     }
   ],
-  "weeksUpdatedAt": "2026-12-09T23:11:14.000Z",
-  "statsUpdatedAt": "2026-12-09T23:11:14.000Z",
+  "weeksUpdatedAt": "2026-12-14T13:29:56.000Z",
+  "statsUpdatedAt": "2026-12-14T13:29:56.000Z",
   "goalUpdatedAt": "2026-11-30T22:51:12.226Z"
 };
 
@@ -1364,15 +1426,43 @@
     });
   }
 
+  // Contagem exata de 5★ por mês-calendário, a partir da data de checagem
+  // (firstSeenAt) de cada avaliação individual — mesma fonte/convenção do
+  // acompanhamento por período do mês (computeFiveStarDayRanges, abaixo).
+  // Só existe a partir de ~26/nov/2026 (quando o registro por avaliação
+  // individual passou a ser consistente); meses antes disso não aparecem
+  // aqui e caem no fallback por semana, abaixo.
+  function computeFiveStarByCalendarMonth(){
+    var byMonth = {};
+    (state.reviews||[]).forEach(function(r){
+      if (Number(r.rating) !== 5) return;
+      var fsa = r.firstSeenAt;
+      if (!fsa) return;
+      var mk = String(fsa).slice(0,7);
+      if (!mk) return;
+      byMonth[mk] = (byMonth[mk]||0) + 1;
+    });
+    return byMonth;
+  }
+
   function computeMonthlyFiveStarHistory(){
+    var exact = computeFiveStarByCalendarMonth();
     var series = computeFiveStarSeries();
     var byMonth = {}, order = [];
     series.forEach(function(s){
       var mk = monthKey(s.weekStart);
-      if (!byMonth[mk]){ byMonth[mk] = {month: mk, total: 0, incomplete: false, hasData: false, netTotal: 0, hasNet: false}; order.push(mk); }
+      if (!byMonth[mk]){ byMonth[mk] = {month: mk, total: 0, incomplete: false, hasData: false}; order.push(mk); }
       if (s.five5 === null){ byMonth[mk].incomplete = true; }
       else { byMonth[mk].total += s.five5; byMonth[mk].hasData = true; }
-      if (s.delta !== null){ byMonth[mk].netTotal += s.delta; byMonth[mk].hasNet = true; }
+    });
+    // meses com contagem individual exata (ver nota acima) substituem o
+    // valor por semana, que mistura semanas que cruzam a virada do mês.
+    Object.keys(exact).forEach(function(mk){
+      if (!byMonth[mk]){ byMonth[mk] = {month: mk, total: 0, incomplete: false, hasData: false}; order.push(mk); }
+      byMonth[mk].total = exact[mk];
+      byMonth[mk].hasData = true;
+      byMonth[mk].incomplete = false;
+      byMonth[mk].exact = true;
     });
     var seen = {};
     return order.filter(function(mk){
@@ -1472,16 +1562,104 @@
     var body = document.getElementById("fiveStarHistoryBody");
     var hist = computeMonthlyFiveStarHistory();
     if (!hist.length){
-      body.innerHTML = '<tr class="empty-row"><td colspan="3">Nenhum dado ainda.</td></tr>';
+      body.innerHTML = '<tr class="empty-row"><td colspan="2">Nenhum dado ainda.</td></tr>';
       return;
     }
     body.innerHTML = hist.map(function(h){
       var valueHtml = !h.hasData
         ? '— <span class="muted-small">(sem detalhamento)</span>'
         : (h.total + (h.incomplete ? ' <span class="muted-small">(parcial)</span>' : ''));
-      var totalHtml = !h.hasNet ? '—' : ((h.netTotal>=0?'+':'')+h.netTotal);
-      return '<tr><td>'+esc(monthLabel(h.month))+'</td><td>'+totalHtml+'</td><td>'+valueHtml+'</td></tr>';
+      return '<tr><td>'+esc(monthLabel(h.month))+'</td><td>'+valueHtml+'</td></tr>';
     }).join("");
+  }
+
+  // --- acompanhamento por período do mês (dia 1-7, 8-14, 15-21, 22-fim) ---
+  // Pro quadro da parede do escritório, atualizado semanalmente. Usa a data
+  // da checagem (firstSeenAt) de cada avaliação individual 5★ — mesma
+  // convenção de "crédito pela data da checagem" do resto do painel, não a
+  // data real que o cliente postou (ver callout "Este mês" acima).
+  function computeFiveStarDayRanges(mk){
+    var ranges = [
+      {label:"Dia 1 a 7", count:0},
+      {label:"Dia 8 a 14", count:0},
+      {label:"Dia 15 a 21", count:0},
+      {label:"Dia 22 ao fim", count:0}
+    ];
+    (state.reviews||[]).forEach(function(r){
+      if (Number(r.rating) !== 5) return;
+      var fsa = r.firstSeenAt;
+      if (!fsa) return;
+      var s = String(fsa);
+      if (s.slice(0,7) !== mk) return;
+      var day = Number(s.slice(8,10));
+      if (!day) return;
+      var idx = day<=7 ? 0 : (day<=14 ? 1 : (day<=21 ? 2 : 3));
+      ranges[idx].count++;
+    });
+    return ranges;
+  }
+
+  // Meses pra popular o seletor: os já presentes no histórico mensal (tabela
+  // acima) mais o mês corrente (mesmo que ainda sem semana fechada nele).
+  function availableBonusMonths(){
+    var hist = computeMonthlyFiveStarHistory();
+    var months = hist.map(function(h){ return h.month; });
+    var curMk = monthKey(toISODate(new Date()));
+    if (months.indexOf(curMk) === -1) months.unshift(curMk);
+    return months.sort().reverse();
+  }
+
+  function renderDayRangeBonus(){
+    var selectHost = document.getElementById("dayRangeMonthSelectHost");
+    var body = document.getElementById("dayRangeBody");
+    var footEl = document.getElementById("dayRangeFootnote");
+    if (!selectHost || !body) return;
+
+    var months = availableBonusMonths();
+    var curMk = monthKey(toISODate(new Date()));
+    if (!state.dayRangeSelectedMonth || months.indexOf(state.dayRangeSelectedMonth) === -1){
+      state.dayRangeSelectedMonth = curMk;
+    }
+    var selected = state.dayRangeSelectedMonth;
+
+    selectHost.innerHTML = '<select id="dayRangeMonthSelect" style="background:var(--surface); border:1px solid var(--border); border-radius:7px; padding:6px 8px; font-size:13.5px; color:var(--ink); font-family:inherit;">' +
+      months.map(function(mk){
+        return '<option value="'+mk+'"'+(mk===selected?' selected':'')+'>'+esc(monthLabel(mk))+'</option>';
+      }).join("") +
+      '</select>';
+    document.getElementById("dayRangeMonthSelect").onchange = function(e){
+      state.dayRangeSelectedMonth = e.target.value;
+      renderDayRangeBonus();
+    };
+
+    var ranges = computeFiveStarDayRanges(selected);
+    var running = 0;
+    body.innerHTML = ranges.map(function(r){
+      running += r.count;
+      var tierInfo = computeFiveStarBonusTier(running);
+      var statusHtml;
+      if (tierInfo.current && !tierInfo.next){
+        statusHtml = '<span class="pill good">'+fmtMoney(tierInfo.current.value)+' garantido</span>';
+      } else if (tierInfo.current){
+        statusHtml = '<span class="pill good">'+fmtMoney(tierInfo.current.value)+' — faltam '+(tierInfo.next.min-running)+' pra '+fmtMoney(tierInfo.next.value)+'</span>';
+      } else if (tierInfo.next){
+        statusHtml = '<span class="pill neutral">faltam '+(tierInfo.next.min-running)+' pra '+fmtMoney(tierInfo.next.value)+'</span>';
+      } else {
+        statusHtml = '<span class="pill neutral">—</span>';
+      }
+      return '<tr><td>'+esc(r.label)+'</td><td>'+r.count+'</td><td>'+running+'</td><td>'+statusHtml+'</td></tr>';
+    }).join("");
+
+    if (footEl){
+      var hist = computeMonthlyFiveStarHistory();
+      var official = null;
+      for (var i=0;i<hist.length;i++){ if (hist[i].month === selected){ official = hist[i]; break; } }
+      if (official && official.hasData && official.total !== running){
+        footEl.textContent = "Total oficial do mês (tabela acima): " + official.total + ". A soma por período pode não bater exatamente — acontece quando uma semana de checagem atravessa a virada do mês (ela conta inteira no mês em que começou) ou, em meses mais antigos, quando nem toda avaliação tinha registro individual com data exata.";
+      } else {
+        footEl.textContent = "";
+      }
+    }
   }
 
   function persistGoal(){
@@ -1923,6 +2101,7 @@
     renderGoal();
     renderGoalChart();
     renderFiveStarBonus();
+    renderDayRangeBonus();
     renderStats();
     renderChart();
     renderHistory();
@@ -1960,17 +2139,21 @@
     document.getElementById("saveConfigBtn").onclick = function(){ persistConfig(); };
 
     var tabPainelBtn = document.getElementById("tabBtnPainel");
+    var tabBonusBtn = document.getElementById("tabBtnBonus");
     var tabComentariosBtn = document.getElementById("tabBtnComentarios");
     var viewPainel = document.getElementById("viewPainel");
+    var viewBonus = document.getElementById("viewBonus");
     var viewComments = document.getElementById("viewComments");
     function showTab(which){
-      var painel = which === "painel";
-      viewPainel.hidden = !painel;
-      viewComments.hidden = painel;
-      tabPainelBtn.classList.toggle("active", painel);
-      tabComentariosBtn.classList.toggle("active", !painel);
+      viewPainel.hidden = which !== "painel";
+      viewBonus.hidden = which !== "bonus";
+      viewComments.hidden = which !== "comentarios";
+      tabPainelBtn.classList.toggle("active", which === "painel");
+      tabBonusBtn.classList.toggle("active", which === "bonus");
+      tabComentariosBtn.classList.toggle("active", which === "comentarios");
     }
     tabPainelBtn.onclick = function(){ showTab("painel"); };
+    tabBonusBtn.onclick = function(){ showTab("bonus"); };
     tabComentariosBtn.onclick = function(){ showTab("comentarios"); };
 
     renderAll();
@@ -2065,6 +2248,8 @@
             };
           });
           renderReviewsList();
+          renderFiveStarBonus();
+          renderDayRangeBonus();
         }, function(){ /* degrade silently */ });
       }).catch(function(){});
     }
@@ -2077,3 +2262,4 @@
   }
 })();
 </script>
+</body></html>
