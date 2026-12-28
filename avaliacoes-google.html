@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Avaliações Google</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,7 +218,7 @@
     <span class="eyebrow" id="restName">Rango do Chef</span>
     <h1>Avaliações Google</h1>
     <p class="sub">Contagem semanal de avaliações do Perfil da Empresa no Google, usada para calcular a bonificação do time de caixa.</p>
-    <p class="muted-small" style="margin:6px 0 0;"><span class="version-pill">v1.11</span><span id="lastUpdated">—</span></p>
+    <p class="muted-small" style="margin:6px 0 0;"><span class="version-pill">v1.13</span><span id="lastUpdated">—</span></p>
   </header>
 
   <div class="tabbar">
@@ -300,10 +299,10 @@
       <div class="table-wrap">
         <table id="historyTable">
           <thead>
-            <tr><th>Semana</th><th>Total</th><th>Novas</th><th>Nota média</th><th>Por</th></tr>
+            <tr><th>Semana</th><th>Total</th><th>Novas</th><th>Nota geral</th><th>Nota semana</th><th>Por</th></tr>
           </thead>
           <tbody id="historyBody">
-            <tr class="empty-row"><td colspan="5">Nenhuma semana registrada ainda. Use o formulário acima para registrar a contagem atual e começar o histórico.</td></tr>
+            <tr class="empty-row"><td colspan="6">Nenhuma semana registrada ainda. Use o formulário acima para registrar a contagem atual e começar o histórico.</td></tr>
           </tbody>
         </table>
       </div>
@@ -389,7 +388,7 @@
   <div id="viewComments" hidden>
     <div class="card">
       <h2>Comentários do último mês</h2>
-      <p class="hint">Texto das avaliações escritas nas últimas 4 semanas, extraído do Perfil da Empresa no Google.</p>
+      <p class="hint">Texto das avaliações com comentário já registradas nas últimas 4 semanas (ver "Avaliações individuais verificadas" na aba Painel) — atualiza sozinho a cada avaliação nova registrada, sem precisar editar nada aqui.</p>
       <div class="comments-list" id="commentsListHost"></div>
       <p class="comments-note" id="commentsFootnote"></p>
     </div>
@@ -461,134 +460,151 @@
   "ratingGoal": 4.7,
   "weeks": [
     {
-      "avgRating": 5,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 317,
-      "weekEnd": "2026-06-14",
+      "id": "2026-06-08",
       "weekStart": "2026-06-08",
-      "id": "2026-06-08"
+      "weekEnd": "2026-06-14",
+      "totalReviews": 317,
+      "avgRating": 5,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": 4,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 319,
-      "weekEnd": "2026-06-21",
+      "id": "2026-06-15",
       "weekStart": "2026-06-15",
-      "id": "2026-06-15"
+      "weekEnd": "2026-06-21",
+      "totalReviews": 319,
+      "avgRating": 4,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": 5,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 320,
-      "weekEnd": "2026-06-28",
+      "id": "2026-06-22",
       "weekStart": "2026-06-22",
-      "id": "2026-06-22"
-    },
-    {
-      "avgRating": null,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
+      "weekEnd": "2026-06-28",
       "totalReviews": 320,
-      "weekEnd": "2026-07-05",
+      "avgRating": 5,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
+    },
+    {
+      "id": "2026-06-29",
       "weekStart": "2026-06-29",
-      "id": "2026-06-29"
+      "weekEnd": "2026-07-05",
+      "totalReviews": 320,
+      "avgRating": null,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": 1,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 321,
-      "weekEnd": "2026-07-12",
+      "id": "2026-07-06",
       "weekStart": "2026-07-06",
-      "id": "2026-07-06"
+      "weekEnd": "2026-07-12",
+      "totalReviews": 321,
+      "avgRating": 1,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": null,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 321,
-      "weekEnd": "2026-07-19",
+      "id": "2026-07-13",
       "weekStart": "2026-07-13",
-      "id": "2026-07-13"
-    },
-    {
-      "avgRating": null,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
+      "weekEnd": "2026-07-19",
       "totalReviews": 321,
-      "weekEnd": "2026-07-26",
+      "avgRating": null,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
+    },
+    {
+      "id": "2026-07-20",
       "weekStart": "2026-07-20",
-      "id": "2026-07-20"
+      "weekEnd": "2026-07-26",
+      "totalReviews": 321,
+      "avgRating": null,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": 5,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 324,
-      "weekEnd": "2026-08-02",
+      "id": "2026-07-27",
       "weekStart": "2026-07-27",
-      "id": "2026-07-27"
+      "weekEnd": "2026-08-02",
+      "totalReviews": 324,
+      "avgRating": 5,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": 5,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 326,
-      "weekEnd": "2026-08-09",
+      "id": "2026-08-03",
       "weekStart": "2026-08-03",
-      "id": "2026-08-03"
+      "weekEnd": "2026-08-09",
+      "totalReviews": 326,
+      "avgRating": 5,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": 5,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 328,
-      "weekEnd": "2026-08-16",
+      "id": "2026-08-10",
       "weekStart": "2026-08-10",
-      "id": "2026-08-10"
-    },
-    {
-      "avgRating": 3.67,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 331,
-      "weekEnd": "2026-08-23",
-      "weekStart": "2026-08-17",
-      "id": "2026-08-17"
-    },
-    {
+      "weekEnd": "2026-08-16",
+      "totalReviews": 328,
       "avgRating": 5,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
+      "ratingBreakdown": null,
       "loggedBy": "automação (Google Maps)",
-      "totalReviews": 332,
-      "weekEnd": "2026-08-30",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
+    },
+    {
+      "id": "2026-08-17",
+      "weekStart": "2026-08-17",
+      "weekEnd": "2026-08-23",
+      "totalReviews": 331,
+      "avgRating": 3.67,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
+    },
+    {
+      "id": "2026-08-24",
       "weekStart": "2026-08-24",
-      "id": "2026-08-24"
+      "weekEnd": "2026-08-30",
+      "totalReviews": 332,
+      "avgRating": 5,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
-      "avgRating": null,
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
-      "totalReviews": 332,
-      "weekEnd": "2026-09-06",
+      "id": "2026-08-31",
       "weekStart": "2026-08-31",
-      "id": "2026-08-31"
-    },
-    {
-      "loggedAt": "2026-09-11T00:00:00.000Z",
-      "loggedBy": "automação (Google Maps)",
+      "weekEnd": "2026-09-06",
       "totalReviews": 332,
-      "weekEnd": "2026-09-13",
-      "weekStart": "2026-09-07",
-      "id": "2026-09-07"
+      "avgRating": null,
+      "ratingBreakdown": null,
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
     },
     {
+      "id": "2026-09-07",
+      "weekStart": "2026-09-07",
+      "weekEnd": "2026-09-13",
+      "totalReviews": 332,
       "avgRating": null,
-      "loggedAt": "2026-09-20T00:00:00.000Z",
+      "ratingBreakdown": null,
       "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-11T00:00:00.000Z"
+    },
+    {
+      "id": "2026-09-14",
+      "weekStart": "2026-09-14",
+      "weekEnd": "2026-09-20",
+      "totalReviews": 332,
+      "avgRating": null,
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -596,15 +612,15 @@
         "4": 0,
         "5": 0
       },
-      "totalReviews": 332,
-      "weekEnd": "2026-09-20",
-      "weekStart": "2026-09-14",
-      "id": "2026-09-14"
+      "loggedBy": "automação (Google Maps)",
+      "loggedAt": "2026-09-20T00:00:00.000Z"
     },
     {
+      "id": "2026-09-21",
+      "weekStart": "2026-09-21",
+      "weekEnd": "2026-09-27",
+      "totalReviews": 338,
       "avgRating": 5,
-      "loggedAt": "2026-09-23T00:00:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -612,15 +628,15 @@
         "4": 0,
         "5": 6
       },
-      "totalReviews": 338,
-      "weekEnd": "2026-09-27",
-      "weekStart": "2026-09-21",
-      "id": "2026-09-21"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-09-23T00:00:00.000Z"
     },
     {
+      "id": "2026-09-28",
+      "weekStart": "2026-09-28",
+      "weekEnd": "2026-10-04",
+      "totalReviews": 355,
       "avgRating": 5,
-      "loggedAt": "2026-10-01T20:59:12.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -628,15 +644,15 @@
         "4": 0,
         "5": 17
       },
-      "totalReviews": 355,
-      "weekEnd": "2026-10-04",
-      "weekStart": "2026-09-28",
-      "id": "2026-09-28"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-10-01T20:59:12.000Z"
     },
     {
+      "id": "2026-10-05",
+      "weekStart": "2026-10-05",
+      "weekEnd": "2026-10-11",
+      "totalReviews": 356,
       "avgRating": 5,
-      "loggedAt": "2026-10-09T00:00:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -644,15 +660,15 @@
         "4": 0,
         "5": 1
       },
-      "totalReviews": 356,
-      "weekEnd": "2026-10-11",
-      "weekStart": "2026-10-05",
-      "id": "2026-10-05"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-10-09T00:00:00.000Z"
     },
     {
+      "id": "2026-10-12",
+      "weekStart": "2026-10-12",
+      "weekEnd": "2026-10-18",
+      "totalReviews": 358,
       "avgRating": 5,
-      "loggedAt": "2026-10-20T00:00:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -660,31 +676,15 @@
         "4": 0,
         "5": 2
       },
-      "totalReviews": 358,
-      "weekEnd": "2026-10-18",
-      "weekStart": "2026-10-12",
-      "id": "2026-10-12"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-10-20T00:00:00.000Z"
     },
     {
-      "avgRating": null,
-      "loggedAt": "2026-10-26T00:00:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
-      "ratingBreakdown": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0,
-        "5": 0
-      },
-      "totalReviews": 356,
-      "weekEnd": "2026-10-25",
+      "id": "2026-10-19",
       "weekStart": "2026-10-19",
-      "id": "2026-10-19"
-    },
-    {
+      "weekEnd": "2026-10-25",
+      "totalReviews": 356,
       "avgRating": null,
-      "loggedAt": "2026-11-03T00:00:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -692,15 +692,31 @@
         "4": 0,
         "5": 0
       },
-      "totalReviews": 352,
-      "weekEnd": "2026-11-01",
-      "weekStart": "2026-10-26",
-      "id": "2026-10-26"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-10-26T00:00:00.000Z"
     },
     {
-      "avgRating": 1,
-      "loggedAt": "2026-11-16T00:00:00.000Z",
+      "id": "2026-10-26",
+      "weekStart": "2026-10-26",
+      "weekEnd": "2026-11-01",
+      "totalReviews": 352,
+      "avgRating": null,
+      "ratingBreakdown": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
       "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-11-03T00:00:00.000Z"
+    },
+    {
+      "id": "2026-11-02",
+      "weekStart": "2026-11-02",
+      "weekEnd": "2026-11-08",
+      "totalReviews": 353,
+      "avgRating": 1,
       "ratingBreakdown": {
         "1": 1,
         "2": 0,
@@ -708,15 +724,15 @@
         "4": 0,
         "5": 0
       },
-      "totalReviews": 353,
-      "weekEnd": "2026-11-08",
-      "weekStart": "2026-11-02",
-      "id": "2026-11-02"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-11-16T00:00:00.000Z"
     },
     {
+      "id": "2026-11-09",
+      "weekStart": "2026-11-09",
+      "weekEnd": "2026-11-15",
+      "totalReviews": 355,
       "avgRating": 5,
-      "loggedAt": "2026-11-16T00:00:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -724,15 +740,15 @@
         "4": 0,
         "5": 2
       },
-      "totalReviews": 355,
-      "weekEnd": "2026-11-15",
-      "weekStart": "2026-11-09",
-      "id": "2026-11-09"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-11-16T00:00:00.000Z"
     },
     {
+      "id": "2026-11-16",
+      "weekStart": "2026-11-16",
+      "weekEnd": "2026-11-22",
+      "totalReviews": 356,
       "avgRating": 5,
-      "loggedAt": "2026-11-23T17:18:52.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -740,15 +756,15 @@
         "4": 0,
         "5": 1
       },
-      "totalReviews": 356,
-      "weekEnd": "2026-11-22",
-      "weekStart": "2026-11-16",
-      "id": "2026-11-16"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-11-23T17:18:52.000Z"
     },
     {
+      "id": "2026-11-23",
+      "weekStart": "2026-11-23",
+      "weekEnd": "2026-11-29",
+      "totalReviews": 365,
       "avgRating": 4.5,
-      "loggedAt": "2026-11-28T20:49:58.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -756,15 +772,15 @@
         "4": 0,
         "5": 10
       },
-      "totalReviews": 365,
-      "weekEnd": "2026-11-29",
-      "weekStart": "2026-11-23",
-      "id": "2026-11-23"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-11-28T20:49:58.000Z"
     },
     {
+      "id": "2026-11-30",
+      "weekStart": "2026-11-30",
+      "weekEnd": "2026-12-06",
+      "totalReviews": 383,
       "avgRating": 4.6,
-      "loggedAt": "2026-12-06T23:55:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 1,
         "2": 0,
@@ -772,15 +788,15 @@
         "4": 0,
         "5": 17
       },
-      "totalReviews": 383,
-      "weekEnd": "2026-12-06",
-      "weekStart": "2026-11-30",
-      "id": "2026-11-30"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-12-06T23:55:00.000Z"
     },
     {
+      "id": "2026-12-07",
+      "weekStart": "2026-12-07",
+      "weekEnd": "2026-12-13",
+      "totalReviews": 388,
       "avgRating": 4.6,
-      "loggedAt": "2026-12-09T23:11:14.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 0,
         "2": 0,
@@ -788,15 +804,15 @@
         "4": 0,
         "5": 6
       },
-      "totalReviews": 388,
-      "weekEnd": "2026-12-13",
-      "weekStart": "2026-12-07",
-      "id": "2026-12-07"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-12-09T23:11:14.000Z"
     },
     {
+      "id": "2026-12-14",
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "totalReviews": 388,
       "avgRating": 4.6,
-      "loggedAt": "2026-12-16T07:31:00.000Z",
-      "loggedBy": "Claude (verificação manual)",
       "ratingBreakdown": {
         "1": 1,
         "2": 0,
@@ -804,15 +820,15 @@
         "4": 0,
         "5": 0
       },
-      "totalReviews": 388,
-      "weekEnd": "2026-12-20",
-      "weekStart": "2026-12-14",
-      "id": "2026-12-14"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-12-16T07:31:00.000Z"
     },
     {
-      "avgRating": 4.5,
-      "loggedAt": "2026-12-21T19:32:48.000Z",
-      "loggedBy": "Claude (verificação manual)",
+      "id": "2026-12-21",
+      "weekStart": "2026-12-21",
+      "weekEnd": "2026-12-27",
+      "totalReviews": 391,
+      "avgRating": 4.6,
       "ratingBreakdown": {
         "1": 1,
         "2": 0,
@@ -820,527 +836,583 @@
         "4": 0,
         "5": 2
       },
-      "totalReviews": 391,
-      "weekEnd": "2026-12-27",
-      "weekStart": "2026-12-21",
-      "id": "2026-12-21"
+      "loggedBy": "Claude (verificação manual)",
+      "loggedAt": "2026-12-27T14:30:00.000Z"
     }
   ],
   "googleStats": {
     "dist": {
-      "1": 34,
+      "1": 33,
       "2": 4,
       "3": 10,
       "4": 8,
-      "5": 335
+      "5": 336
     },
-    "rating": 4.5,
+    "rating": 4.6,
     "totalReviews": 391,
-    "updatedAt": "2026-12-21T19:32:48.000Z"
+    "updatedAt": "2026-12-27T00:00:00.000Z"
   },
   "comments": [
     {
+      "id": "c1",
       "name": "Dinda YouTube",
-      "ownerReply": "Obrigado Dinda!! Até a próxima!",
       "rating": 5,
-      "text": "Comida sempre muito saborosa, chega quentinha o atendimento no 10000..!! Obrigada 🙏 vocês são de mais",
       "weeksAgo": 3,
-      "id": "c1"
+      "text": "Comida sempre muito saborosa, chega quentinha o atendimento no 10000..!! Obrigada 🙏 vocês são de mais",
+      "ownerReply": "Obrigado Dinda!! Até a próxima!"
     },
     {
+      "id": "c2",
       "name": "GabrielWinns",
-      "ownerReply": "Obrigado gabriel! Seu Feedback é muito importante para nossa equipe",
       "rating": 5,
-      "text": "Comida deliciosa gostinho de caseira, entrega rapida, chegou no tempo certo, pessoas educadas e respondem rápido, super recomendo 🙏❤️",
       "weeksAgo": 0,
-      "id": "c2"
+      "text": "Comida deliciosa gostinho de caseira, entrega rapida, chegou no tempo certo, pessoas educadas e respondem rápido, super recomendo 🙏❤️",
+      "ownerReply": "Obrigado gabriel! Seu Feedback é muito importante para nossa equipe"
     },
     {
+      "id": "c3",
       "name": "Ezequiel Fagundes",
-      "ownerReply": "Obrigado!!",
       "rating": 5,
-      "text": "Comida top, entrega super rápido, chegou antes do tempo estimado, super recomendo 🏆",
       "weeksAgo": 0,
-      "id": "c3"
+      "text": "Comida top, entrega super rápido, chegou antes do tempo estimado, super recomendo 🏆",
+      "ownerReply": "Obrigado!!"
     }
   ],
   "extraRatedNoText": "",
   "reviews": [
     {
+      "id": "agnys-lyra",
       "author": "Agnys Lyra",
+      "rating": 5,
+      "text": "Maravilhoso,atendimento impecável",
       "dateText": "Há 1 dia (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-11-30T17:20:51.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Maravilhoso,atendimento impecável",
-      "id": "agnys-lyra"
+      "removedNoticedAt": null
     },
     {
+      "id": "alan-pacheco",
       "author": "alan pacheco",
+      "rating": 5,
+      "text": "Comida com gostinho caseira amei super recomendo.",
       "dateText": "Há 5 dias (em 16/12)",
       "firstSeenAt": "2026-12-21T19:32:48.000Z",
-      "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
+      "lastSeenAt": "2026-12-26T17:32:00.000Z",
       "status": "active",
-      "text": "Comida com gostinho caseira amei super recomendo.",
-      "id": "alan-pacheco"
+      "removedNoticedAt": null
     },
     {
+      "id": "alisson-barros",
       "author": "Alisson Barros",
+      "rating": 5,
+      "text": "A comida é muito boa",
       "dateText": "Há 23 horas (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-12-01T10:30:35.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "A comida é muito boa",
-      "id": "alisson-barros"
+      "removedNoticedAt": null
     },
     {
+      "id": "andrei",
       "author": "Andrei",
+      "rating": 5,
+      "text": "",
       "dateText": "Há 3 dias (em 23/11)",
       "firstSeenAt": "2026-11-23T17:18:52.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "",
-      "id": "andrei"
+      "removedNoticedAt": null
     },
     {
+      "id": "bibiana-brasil",
       "author": "Bibiana Brasil",
+      "rating": 5,
+      "text": "amamos! comida ótima, ótimo tempero, bem embalado e quentinho",
       "dateText": "Há 3 horas (em 28/11)",
       "firstSeenAt": "2026-11-28T20:49:58.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "amamos! comida ótima, ótimo tempero, bem embalado e quentinho",
-      "id": "bibiana-brasil"
+      "removedNoticedAt": null
     },
     {
+      "id": "carlos-eduardo",
       "author": "Carlos Eduardo",
+      "rating": 5,
+      "text": "Primeira experiência e amei super recomendo, virei cliente vip",
       "dateText": "Há 5 dias (em 01/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Primeira experiência e amei super recomendo, virei cliente vip",
-      "id": "carlos-eduardo"
+      "removedNoticedAt": null
     },
     {
+      "id": "christiane-almeida",
       "author": "Christiane Almeida",
+      "rating": 5,
+      "text": "",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "",
-      "id": "christiane-almeida"
+      "removedNoticedAt": null
     },
     {
+      "id": "cristiano-soveral",
       "author": "Cristiano Soveral",
+      "rating": 5,
+      "text": "Comida sempre maravilhosa e saborosa, estou sempre pedindo. E mesmo delivery vem sempre quentinha. Recomendo",
       "dateText": "Há 1 semana (em 16/11)",
       "firstSeenAt": "2026-11-16T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida sempre maravilhosa e saborosa, estou sempre pedindo. E mesmo delivery vem sempre quentinha. Recomendo",
-      "id": "cristiano-soveral"
+      "removedNoticedAt": null
     },
     {
+      "id": "dead-inside",
       "author": "•dead inside",
+      "rating": 5,
+      "text": "Comida super saborosa , comprem sem medo! Tudo sempre bem fresco e no ponto perfeito! E o atendimento nem se fala, super atenciosos.❤️",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida super saborosa , comprem sem medo! Tudo sempre bem fresco e no ponto perfeito! E o atendimento nem se fala, super atenciosos.❤️",
-      "id": "dead-inside"
+      "removedNoticedAt": null
     },
     {
+      "id": "diuly-ely",
       "author": "Diuly Ely",
+      "rating": 5,
+      "text": "Excelente, atendimento top",
       "dateText": "Há 20 horas (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-12-01T10:30:35.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Excelente, atendimento top",
-      "id": "diuly-ely"
+      "removedNoticedAt": null
     },
     {
+      "id": "eduarda-vier",
       "author": "eduarda vier",
+      "rating": 5,
+      "text": "Comida maravilhosa, bem temperada e chegou quentinha, atendimento excepcional e entrega SENSACIONAL, super educado e chegou antes do prazo estabelecido! Vou pedir mais vezes com toda certeza",
       "dateText": "Há 7 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida maravilhosa, bem temperada e chegou quentinha, atendimento excepcional e entrega SENSACIONAL, super educado e chegou antes do prazo estabelecido! Vou pedir mais vezes com toda certeza",
-      "id": "eduarda-vier"
+      "removedNoticedAt": null
     },
     {
+      "id": "giovana-moschem",
       "author": "Giovana Moschem",
+      "rating": 1,
+      "text": "Erraram o pedido diversos dias consecutivos. Mandaram faltando item, item trocado e pedido de outra pessoa. No pedido de outra pessoa, solicitamos a entrega novamente e exigiram a TROCA. Espero que não tenham reutilizado a comida, já aberta, para outra ocasião.",
       "dateText": "Há 4 dias (em 02/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 1,
       "status": "active",
-      "text": "Erraram o pedido diversos dias consecutivos. Mandaram faltando item, item trocado e pedido de outra pessoa. No pedido de outra pessoa, solicitamos a entrega novamente e exigiram a TROCA. Espero que não tenham reutilizado a comida, já aberta, para outra ocasião.",
-      "id": "giovana-moschem"
+      "removedNoticedAt": null
     },
     {
+      "id": "giulia-gorgen",
       "author": "Giulia Görgen",
+      "rating": 1,
+      "text": "Ontem a noite eu e meu namorado pedimos duas a la minutas de alcatra. Não havíamos comido nada o dia inteiro. Na madrugada de hoje acordamos muito mal, vomitamos muito e tivemos diarreia até de tarde. Estamos com forte dor de cabeça. Meu namorado teve febre de 38 graus e eu estou com dores no corpo. Não conseguimos ir trabalhar. Me desculpem mas isso é um erro grave, não se brinca com intoxicação alimentar, além de termos sido prejudicados de diversas formas. Não fomos ao hospital pois nem estávamos conseguindo levantar da cama, somente para ir ao banheiro, e por não ter o laudo médico o ifood não reembolsou o valor. Aguardo uma solução por parte de vocês.",
       "dateText": "Há 3 dias (em 11/12)",
       "firstSeenAt": "2026-12-14T13:29:56.000Z",
       "lastSeenAt": "2026-12-14T13:29:56.000Z",
-      "rating": 1,
-      "removedNoticedAt": "2026-12-16T07:31:00.000Z",
       "status": "removed",
-      "text": "Ontem a noite eu e meu namorado pedimos duas a la minutas de alcatra. Não havíamos comido nada o dia inteiro. Na madrugada de hoje acordamos muito mal, vomitamos muito e tivemos diarreia até de tarde. Estamos com forte dor de cabeça. Meu namorado teve febre de 38 graus e eu estou com dores no corpo. Não conseguimos ir trabalhar. Me desculpem mas isso é um erro grave, não se brinca com intoxicação alimentar, além de termos sido prejudicados de diversas formas. Não fomos ao hospital pois nem estávamos conseguindo levantar da cama, somente para ir ao banheiro, e por não ter o laudo médico o ifood não reembolsou o valor. Aguardo uma solução por parte de vocês.",
-      "id": "giulia-gorgen"
+      "removedNoticedAt": "2026-12-16T07:31:00.000Z"
     },
     {
+      "id": "guilherme-ribeiro",
       "author": "Guilherme Ribeiro",
+      "rating": 5,
+      "text": "Comida caseira, primeira experiência e amei vou comprar mais vezes, ganharam um cliente vip hihihi 😍😍😍",
       "dateText": "Há poucos minutos (em 30/11)",
       "firstSeenAt": "2026-11-30T22:31:38.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida caseira, primeira experiência e amei vou comprar mais vezes, ganharam um cliente vip hihihi 😍😍😍",
-      "id": "guilherme-ribeiro"
+      "removedNoticedAt": null
     },
     {
+      "id": "helen-carolina-1",
       "author": "Helen Carolina",
-      "dateText": "Há 1 dia (em 26/11)",
-      "firstSeenAt": "2026-11-26T18:33:03.000Z",
-      "lastSeenAt": "2026-11-28T20:49:58.000Z",
       "rating": 5,
-      "status": "active",
       "text": "Comida maravilhosa, entraga ágil e rapida super recomendo",
-      "id": "helen-carolina-1"
-    },
-    {
-      "author": "Helen Carolina",
       "dateText": "Há 1 dia (em 26/11)",
       "firstSeenAt": "2026-11-26T18:33:03.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida otima caseira super recomendo",
-      "id": "helen-carolina-2"
+      "removedNoticedAt": null
     },
     {
+      "id": "helen-carolina-2",
+      "author": "Helen Carolina",
+      "rating": 5,
+      "text": "Comida otima caseira super recomendo",
+      "dateText": "Há 1 dia (em 26/11)",
+      "firstSeenAt": "2026-11-26T18:33:03.000Z",
+      "lastSeenAt": "2026-11-28T20:49:58.000Z",
+      "status": "active",
+      "removedNoticedAt": null
+    },
+    {
+      "id": "isadora-ramos-leal",
       "author": "Isadora Ramos Leal",
+      "rating": 1,
+      "text": "essa da foto é a carbonara desse lugar amaldiçoado. eu nunca tinha visto isso na minha vida. uma massa que veio DIRETO da água da panela sem queijo sem ovo sem NADA. ah, aliás, esse da foto é o exemplo de bacon que veio. no meio da massa CARBONARA SEM MOLHO NENHUM. PIOR EXPERIENCIA QUE JÁ TIVE NA VIDA! e eles não tiveram nem a pachorra de salgar a massa sem molho. veio direto da agua do cozimento, depois de 1h de espera. fim do mundo",
       "dateText": "Há 2 semanas (em 16/11)",
       "firstSeenAt": "2026-11-16T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 1,
       "status": "active",
-      "text": "essa da foto é a carbonara desse lugar amaldiçoado. eu nunca tinha visto isso na minha vida. uma massa que veio DIRETO da água da panela sem queijo sem ovo sem NADA. ah, aliás, esse da foto é o exemplo de bacon que veio. no meio da massa CARBONARA SEM MOLHO NENHUM. PIOR EXPERIENCIA QUE JÁ TIVE NA VIDA! e eles não tiveram nem a pachorra de salgar a massa sem molho. veio direto da agua do cozimento, depois de 1h de espera. fim do mundo",
-      "id": "isadora-ramos-leal"
+      "removedNoticedAt": null
     },
     {
+      "id": "jade-paola-viafore-lock",
       "author": "Jade Paola Viafore Lock",
+      "rating": 5,
+      "text": "Comida caseira amei super recomendo",
       "dateText": "Há 5 dias (em 01/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
       "lastSeenAt": "2026-12-14T13:29:56.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida caseira amei super recomendo",
-      "id": "jade-paola-viafore-lock"
+      "removedNoticedAt": null
     },
     {
+      "id": "jesse-william",
       "author": "Jesse William",
+      "rating": 5,
+      "text": "Comida top, ótima experiência super recomendo",
       "dateText": "Há 11 horas (em 30/11)",
       "firstSeenAt": "2026-12-01T10:30:35.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida top, ótima experiência super recomendo",
-      "id": "jesse-william"
+      "removedNoticedAt": null
     },
     {
+      "id": "jonas-hoesel",
       "author": "Jonas Hoesel",
+      "rating": 5,
+      "text": "Comida muito bem temperada, e muito bem embalada!! Indico com certeza!! Parabéns",
       "dateText": "Há 1 semana (em 20/10)",
       "firstSeenAt": "2026-10-20T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida muito bem temperada, e muito bem embalada!! Indico com certeza!! Parabéns",
-      "id": "jonas-hoesel"
+      "removedNoticedAt": null
     },
     {
+      "id": "jordan-trindade",
       "author": "Jordan Trindade",
+      "rating": 5,
+      "text": "Excelente! Fiz o pedido as 19:56 as 20:13 meu pedido já estava na recepção do hotel. Muito boa a comida, agilidade do serviço top! Meu parabéns 👏👏👏",
       "dateText": "Há 1 dia (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-12-01T10:30:35.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Excelente! Fiz o pedido as 19:56 as 20:13 meu pedido já estava na recepção do hotel. Muito boa a comida, agilidade do serviço top! Meu parabéns 👏👏👏",
-      "id": "jordan-trindade"
+      "removedNoticedAt": null
     },
     {
+      "id": "joseane-borba",
       "author": "Joseane Borba",
+      "rating": 5,
+      "text": "Comida mto boa,gostinho caseiro super recomendo ❤️😍",
       "dateText": "Há poucas horas (em 30/11)",
       "firstSeenAt": "2026-11-30T22:31:38.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida mto boa,gostinho caseiro super recomendo ❤️😍",
-      "id": "joseane-borba"
+      "removedNoticedAt": null
     },
     {
+      "id": "julia-ramos",
+      "author": "Júlia Ramos",
+      "rating": 5,
+      "text": "Comida muito boa, bem servida e saborosa! O pedido chegou super rápido e estava bem quentinho. Ótima experiência, recomendo!",
+      "dateText": "21 horas atrás",
+      "firstSeenAt": "2026-12-27T00:00:00.000Z",
+      "lastSeenAt": "2026-12-27T00:00:00.000Z",
+      "status": "active",
+      "removedNoticedAt": null
+    },
+    {
+      "id": "keith-vianna-marques",
       "author": "Keith Vianna Marques",
+      "rating": 5,
+      "text": "Muito saborosa a comida! Bem temperada, boa quantidade e a entrega foi muito rápida! Recomendo!",
       "dateText": "Há 2 horas (em 28/11)",
       "firstSeenAt": "2026-11-28T20:49:58.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Muito saborosa a comida! Bem temperada, boa quantidade e a entrega foi muito rápida! Recomendo!",
-      "id": "keith-vianna-marques"
+      "removedNoticedAt": null
     },
     {
+      "id": "larissa-birkheuer",
       "author": "Larissa Birkheuer",
+      "rating": 5,
+      "text": "Super recomendo, comida maravilhosa.",
       "dateText": "Há poucas horas (em 30/11)",
       "firstSeenAt": "2026-11-30T22:31:38.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Super recomendo, comida maravilhosa.",
-      "id": "larissa-birkheuer"
+      "removedNoticedAt": null
     },
     {
+      "id": "laura-antiqueira-vicente",
       "author": "Laura Antiqueira Vicente",
+      "rating": 5,
+      "text": "(sem comentário escrito — só fotos)",
       "dateText": "Há 4 dias (em 09/10)",
       "firstSeenAt": "2026-10-09T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "(sem comentário escrito — só fotos)",
-      "id": "laura-antiqueira-vicente"
+      "removedNoticedAt": null
     },
     {
+      "id": "laura-antiqueira-vicente-2",
       "author": "Laura Antiqueira Vicente",
+      "rating": 5,
+      "text": "Comida e atendimento impecáveis. Tudo muito saboroso e muito organizadinho.",
       "dateText": "Há 1 hora (em 30/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida e atendimento impecáveis. Tudo muito saboroso e muito organizadinho.",
-      "id": "laura-antiqueira-vicente-2"
+      "removedNoticedAt": null
     },
     {
+      "id": "leonardo-jose",
       "author": "Leonardo José",
+      "rating": 5,
+      "text": "Comida top, caseira 😊 super recomendo, entrega rápida e ágil",
       "dateText": "Há 1 dia (em 26/11)",
       "firstSeenAt": "2026-11-26T18:33:03.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida top, caseira 😊 super recomendo, entrega rápida e ágil",
-      "id": "leonardo-jose"
+      "removedNoticedAt": null
     },
     {
+      "id": "linara-mello",
       "author": "Linara Mello",
+      "rating": 5,
+      "text": "Loja super atenciosa e justa. Tive problemas com uma entrega de pedido equivocada e prontamente me reembolsaram o valor. Além disso, a comida é com uma pegada mais caseira e estava deliciosa, além da entrega ser super rápida. Valores justos e competitivos com o mercado. Recomendo!",
       "dateText": "Há 4 dias (em 16/11)",
       "firstSeenAt": "2026-11-16T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Loja super atenciosa e justa. Tive problemas com uma entrega de pedido equivocada e prontamente me reembolsaram o valor. Além disso, a comida é com uma pegada mais caseira e estava deliciosa, além da entrega ser super rápida. Valores justos e competitivos com o mercado. Recomendo!",
-      "id": "linara-mello"
+      "removedNoticedAt": null
     },
     {
+      "id": "luana-braatz",
       "author": "Luana Braatz",
+      "rating": 5,
+      "text": "Comida muito boa! Chega rápido e quentinha!",
       "dateText": "Há 2 dias (em 26/11)",
       "firstSeenAt": "2026-11-26T18:33:03.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida muito boa! Chega rápido e quentinha!",
-      "id": "luana-braatz"
+      "removedNoticedAt": null
     },
     {
+      "id": "mada-oliveira",
       "author": "Mada Oliveira",
+      "rating": 5,
+      "text": "Ótimo",
       "dateText": "Há 3 dias (em 26/11)",
       "firstSeenAt": "2026-11-26T18:33:03.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Ótimo",
-      "id": "mada-oliveira"
+      "removedNoticedAt": null
     },
     {
+      "id": "maura-de-souza",
       "author": "Maura de Souza",
+      "rating": 5,
+      "text": "Muito bom. Excelente atendimento!!",
       "dateText": "Há 4 dias (em 02/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
       "lastSeenAt": "2026-12-14T13:29:56.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Muito bom. Excelente atendimento!!",
-      "id": "maura-de-souza"
+      "removedNoticedAt": null
     },
     {
+      "id": "melissa-bastos",
       "author": "Melissa Bastos",
+      "rating": 5,
+      "text": "Quando penso em pedir uma comidinha sem erro, só vem Rango do Chef na cabeça. Bem feito e bem servido.",
       "dateText": "Há 7 horas (em 26/10)",
       "firstSeenAt": "2026-10-26T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Quando penso em pedir uma comidinha sem erro, só vem Rango do Chef na cabeça. Bem feito e bem servido.",
-      "id": "melissa-bastos"
+      "removedNoticedAt": null
     },
     {
+      "id": "milena-souza",
       "author": "Milena Souza",
+      "rating": 5,
+      "text": "Comida maravilhosa, bem caseira super recomendo",
       "dateText": "Há 23 horas (em 26/11)",
       "firstSeenAt": "2026-11-26T18:33:03.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida maravilhosa, bem caseira super recomendo",
-      "id": "milena-souza"
+      "removedNoticedAt": null
     },
     {
+      "id": "murilo",
       "author": "Murilo",
+      "rating": 5,
+      "text": "Comida ótima caseira amei super recomendo",
       "dateText": "Há 5 dias (em 01/12)",
       "firstSeenAt": "2026-12-06T23:55:00.000Z",
       "lastSeenAt": "2026-12-06T23:55:00.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida ótima caseira amei super recomendo",
-      "id": "murilo"
+      "removedNoticedAt": null
     },
     {
+      "id": "nubia-azevedo",
       "author": "Núbia Azevedo",
+      "rating": 5,
+      "text": "Comida quentinha fresquinha, entrega no prazo, embalagem muito caprichada, parabéns!!!",
       "dateText": "Há 5 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida quentinha fresquinha, entrega no prazo, embalagem muito caprichada, parabéns!!!",
-      "id": "nubia-azevedo"
+      "removedNoticedAt": null
     },
     {
+      "id": "pablo-vargas",
       "author": "Pablo Vargas",
+      "rating": 5,
+      "text": "Comida EXCELENTE, e gosto ótimo. Cuidado e atenção com o pedido, jamais vistos!!! Recomendo",
       "dateText": "Há 3 dias (em 20/10)",
       "firstSeenAt": "2026-10-20T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida EXCELENTE, e gosto ótimo. Cuidado e atenção com o pedido, jamais vistos!!! Recomendo",
-      "id": "pablo-vargas"
+      "removedNoticedAt": null
     },
     {
+      "id": "pietra-rodrigues",
       "author": "Pietra Rodrigues",
+      "rating": 5,
+      "text": "Comida maravilhosa",
       "dateText": "Há 1 dia (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-12-01T10:30:35.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida maravilhosa",
-      "id": "pietra-rodrigues"
+      "removedNoticedAt": null
     },
     {
+      "id": "rafael-tranquilao",
       "author": "Rafael Tranquilao",
+      "rating": 5,
+      "text": "Melhor delivery, comida boa top caseira. As meninas bem educados",
       "dateText": "Há 1 dia (em 26/11)",
       "firstSeenAt": "2026-11-26T18:33:03.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Melhor delivery, comida boa top caseira. As meninas bem educados",
-      "id": "rafael-tranquilao"
+      "removedNoticedAt": null
     },
     {
+      "id": "ramoniele-silva",
       "author": "Ramoniele Silva",
+      "rating": 5,
+      "text": "Atendimento excelente, comida saborosa 🖤",
       "dateText": "Há 1 dia (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-11-30T17:20:51.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Atendimento excelente, comida saborosa 🖤",
-      "id": "ramoniele-silva"
+      "removedNoticedAt": null
     },
     {
+      "id": "richard-salvador",
       "author": "Richard Salvador",
+      "rating": 5,
+      "text": "Comida top entrega rápida e ágil super recomendo",
       "dateText": "Há 5 dias (em 16/12)",
       "firstSeenAt": "2026-12-21T19:32:48.000Z",
-      "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
+      "lastSeenAt": "2026-12-26T17:32:00.000Z",
       "status": "active",
-      "text": "Comida top entrega rápida e ágil super recomendo",
-      "id": "richard-salvador"
+      "removedNoticedAt": null
     },
     {
+      "id": "schmidt",
       "author": "Schmidt",
+      "rating": 5,
+      "text": "Compro com eles há meses e o atendimento sempre foi muito bom, tanto quanto a comida, o tempo de entrega e a experiência como um todo! Vou continuar comprando no futuro com certeza!",
       "dateText": "Há 1 hora (em 30/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-12-01T10:30:35.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Compro com eles há meses e o atendimento sempre foi muito bom, tanto quanto a comida, o tempo de entrega e a experiência como um todo! Vou continuar comprando no futuro com certeza!",
-      "id": "schmidt"
+      "removedNoticedAt": null
     },
     {
+      "id": "tatiane-alcantara",
       "author": "Tatiane Alcantara",
+      "rating": 5,
+      "text": "Ótimo atendimento! Comida deliciosa! Sempre peço pelo IFood e sou muito bem atendida! A atendente Pamela muito atenciosa!!! Super indico 💗",
       "dateText": "Ontem (em 09/10)",
       "firstSeenAt": "2026-10-09T00:00:00.000Z",
       "lastSeenAt": "2026-11-26T18:33:03.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Ótimo atendimento! Comida deliciosa! Sempre peço pelo IFood e sou muito bem atendida! A atendente Pamela muito atenciosa!!! Super indico 💗",
-      "id": "tatiane-alcantara"
+      "removedNoticedAt": null
     },
     {
+      "id": "thales-agliardi",
       "author": "Thales Agliardi",
+      "rating": 1,
+      "text": "Pedi o estorno de um item que não me entregaram e condicionaram a \"devolução\" a um novo pedido. Tive a chance de cobrar o estorno pelo ifood e dar prejuízo a eles mesmo tendo recebido o pedido, mas fui honesto e optei por procurá-los pra pedir o reembolso. Doce ilusão. Honestidade não faz parte do dicionário de todo mundo, não é mesmo?",
       "dateText": "Há um dia (em 20/12)",
       "firstSeenAt": "2026-12-21T19:32:48.000Z",
-      "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 1,
-      "status": "active",
-      "text": "Pedi o estorno de um item que não me entregaram e condicionaram a \"devolução\" a um novo pedido. Tive a chance de cobrar o estorno pelo ifood e dar prejuízo a eles mesmo tendo recebido o pedido, mas fui honesto e optei por procurá-los pra pedir o reembolso. Doce ilusão. Honestidade não faz parte do dicionário de todo mundo, não é mesmo?",
-      "id": "thales-agliardi"
+      "lastSeenAt": "2026-12-26T17:32:00.000Z",
+      "status": "removed",
+      "removedNoticedAt": "2026-12-27T00:00:00.000Z"
     },
     {
+      "id": "thamyres-silva",
       "author": "Thamyres Silva",
+      "rating": 5,
+      "text": "(sem comentário escrito — só fotos)",
       "dateText": "Há 1 dia (em 29/11)",
       "firstSeenAt": "2026-11-30T17:20:51.000Z",
       "lastSeenAt": "2026-11-30T17:20:51.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "(sem comentário escrito — só fotos)",
-      "id": "thamyres-silva"
+      "removedNoticedAt": null
     },
     {
+      "id": "tiene-de-oliveira-rebello",
       "author": "Tiene De oliveira Rebello",
+      "rating": 5,
+      "text": "Comida otima caseira super recomendo Entrega rápido e ágil chegou no tempo certo",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida otima caseira super recomendo Entrega rápido e ágil chegou no tempo certo",
-      "id": "tiene-de-oliveira-rebello"
+      "removedNoticedAt": null
     },
     {
+      "id": "vitor-steffens-bracht",
       "author": "Vítor Steffens Bracht",
+      "rating": 5,
+      "text": "",
       "dateText": "Há 2 horas (em 28/11)",
       "firstSeenAt": "2026-11-28T20:49:58.000Z",
       "lastSeenAt": "2026-11-28T20:49:58.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "",
-      "id": "vitor-steffens-bracht"
+      "removedNoticedAt": null
     },
     {
+      "id": "yuri-franca",
       "author": "Yuri França",
+      "rating": 5,
+      "text": "Comida maravilhosa e caseira super recomendo entrega rápido e ágil entregadores educados!!",
       "dateText": "Há 6 horas (em 09/12)",
       "firstSeenAt": "2026-12-09T23:11:14.000Z",
       "lastSeenAt": "2026-12-21T19:32:48.000Z",
-      "rating": 5,
       "status": "active",
-      "text": "Comida maravilhosa e caseira super recomendo entrega rápido e ágil entregadores educados!!",
-      "id": "yuri-franca"
+      "removedNoticedAt": null
     }
   ],
-  "weeksUpdatedAt": "2026-12-21T19:32:48.000Z",
-  "statsUpdatedAt": "2026-12-21T19:32:48.000Z",
-  "goalUpdatedAt": "2026-11-30T22:51:12.226Z"
+  "weeksUpdatedAt": "2026-12-27T14:30:00.000Z",
+  "statsUpdatedAt": "2026-12-27T00:00:00.000Z",
+  "goalUpdatedAt": "2026-11-30T22:51:12.226Z",
+  "dayRangeSelectedMonth": ""
 };
 
   var db = null;
@@ -2027,18 +2099,53 @@
       '</svg>';
   }
 
+  // Contagem "ao vivo" de uma semana [weekStart, weekEnd] a partir das
+  // avaliações individuais (state.reviews): conta só quem ainda está ativa
+  // (status !== "removed"), diferente do ratingBreakdown gravado no doc da
+  // semana (que é uma trava — soma no momento da checagem e nunca diminui,
+  // pensado só pro bônus 5★ da aba "Bônus de Caixa"). Aqui o objetivo é
+  // mostrar o estado real agora ("como está indo"), então uma avaliação que
+  // sumiu do Google para de contar. hasIndividualData diz se existe pelo
+  // menos uma avaliação (ativa ou removida) com firstSeenAt nessa semana —
+  // só nesse caso a contagem ao vivo substitui o ratingBreakdown; semanas
+  // antigas sem avaliação individual registrada caem no fallback de sempre.
+  function computeWeekLiveBreakdown(weekStart, weekEnd){
+    var counts = {1:0,2:0,3:0,4:0,5:0};
+    var total = 0, sum = 0, hasIndividualData = false;
+    (state.reviews||[]).forEach(function(r){
+      var fsa = r.firstSeenAt;
+      if (!fsa) return;
+      var d = String(fsa).slice(0,10);
+      if (d < weekStart || d > weekEnd) return;
+      hasIndividualData = true;
+      if (r.status === "removed") return;
+      var star = Number(r.rating)||0;
+      if (star<1||star>5) return;
+      counts[star]++; total++; sum += star;
+    });
+    return {counts: counts, total: total, avg: total ? (sum/total) : null, hasIndividualData: hasIndividualData};
+  }
+
   function renderRatingBreakdown(s){
-    var bd = s.ratingBreakdown;
-    if (!bd){
+    var live = computeWeekLiveBreakdown(s.weekStart, s.weekEnd);
+    var bd, total, noteHtml = "";
+    if (live.hasIndividualData){
+      bd = live.counts;
+      total = live.total;
+      noteHtml = '<p class="muted-small" style="margin:8px 0 0; font-style:italic;">Contagem ao vivo — já desconta avaliações que sumiram do Google depois de contadas (diferente do bônus 5★ da aba "Bônus de Caixa", que trava e nunca reduz).</p>';
+    } else if (s.ratingBreakdown){
+      bd = {};
+      [1,2,3,4,5].forEach(function(k){ bd[k] = Number(s.ratingBreakdown[k] !== undefined ? s.ratingBreakdown[k] : (s.ratingBreakdown[String(k)]||0)); });
+      total = [1,2,3,4,5].reduce(function(a,k){ return a + bd[k]; }, 0);
+    } else {
       return '<p class="muted-small" style="margin:4px 0;">Detalhamento por nota não registrado para esta semana — essa checagem passou a ser feita a partir de setembro/2026.</p>';
     }
     var counts = [5,4,3,2,1].map(function(star){
       return {star: star, count: Number(bd[star] !== undefined ? bd[star] : (bd[String(star)]||0))};
     });
-    var total = counts.reduce(function(a,c){ return a + c.count; }, 0);
     var maxC = Math.max.apply(null, counts.map(function(c){ return c.count; }).concat([1]));
     var html = '<div style="padding:8px 2px;">';
-    html += '<p class="muted-small" style="margin:0 0 6px; font-weight:600; color:var(--ink);">'+total+' avaliaç'+(total===1?'ão':'ões')+' nova'+(total===1?'':'s')+' nesta semana:</p>';
+    html += '<p class="muted-small" style="margin:0 0 6px; font-weight:600; color:var(--ink);">'+total+' avaliaç'+(total===1?'ão':'ões')+(live.hasIndividualData ? (' ativa'+(total===1?'':'s')) : (' nova'+(total===1?'':'s')))+' nesta semana:</p>';
     counts.forEach(function(c){
       var pct = maxC ? (c.count/maxC*100) : 0;
       html += '<div class="breakdown-row">'+
@@ -2047,6 +2154,7 @@
         '<span class="bcount">'+c.count+' avaliaç'+(c.count===1?'ão':'ões')+'</span>'+
         '</div>';
     });
+    html += noteHtml;
     html += '</div>';
     return html;
   }
@@ -2055,18 +2163,24 @@
     var series = computeSeries().slice().reverse();
     var body = document.getElementById("historyBody");
     if (!series.length){
-      body.innerHTML = '<tr class="empty-row"><td colspan="5">Nenhuma semana registrada ainda. Use o formulário acima para registrar a contagem atual e começar o histórico.</td></tr>';
+      body.innerHTML = '<tr class="empty-row"><td colspan="6">Nenhuma semana registrada ainda. Use o formulário acima para registrar a contagem atual e começar o histórico.</td></tr>';
       return;
     }
     body.innerHTML = series.map(function(s, i){
+      var live = computeWeekLiveBreakdown(s.weekStart, s.weekEnd);
+      var novasDisplay = live.hasIndividualData ? String(live.total) : (s.delta===null? "—" : (s.delta>=0?"+":"")+s.delta);
+      var weekAvgDisplay = (live.hasIndividualData && live.avg!==null)
+        ? Number(live.avg).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})
+        : "—";
       var mainRow = '<tr class="hist-row" data-idx="'+i+'">'+
         '<td><span class="chevron">▶</span>'+fmtDate(s.weekStart)+' – '+fmtDate(s.weekEnd)+'</td>'+
         '<td>'+s.totalReviews+'</td>'+
-        '<td>'+(s.delta===null? "—" : (s.delta>=0?"+":"")+s.delta)+'</td>'+
+        '<td>'+novasDisplay+'</td>'+
         '<td>'+(s.avgRating? Number(s.avgRating).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) : "—")+'</td>'+
+        '<td>'+weekAvgDisplay+'</td>'+
         '<td>'+esc(s.loggedBy||"—")+'</td>'+
         '</tr>';
-      var detailRow = '<tr class="hist-detail" data-idx="'+i+'" hidden><td colspan="5">'+renderRatingBreakdown(s)+'</td></tr>';
+      var detailRow = '<tr class="hist-detail" data-idx="'+i+'" hidden><td colspan="6">'+renderRatingBreakdown(s)+'</td></tr>';
       return mainRow + detailRow;
     }).join("");
 
@@ -2108,15 +2222,59 @@
     });
   }
 
+  // Comentários recentes calculados ao vivo a partir das avaliações individuais
+  // (state.reviews) — substitui a antiga coleção "comments" (manual, parada
+  // desde 2026-09). Só entram avaliações ainda ativas, com texto, vistas pela
+  // primeira vez (firstSeenAt) dentro da janela de dias pedida.
+  function computeRecentComments(windowDays){
+    var now = new Date();
+    var cutoff = new Date(now);
+    cutoff.setDate(cutoff.getDate() - windowDays);
+    var cutoffIso = toISODate(cutoff);
+    return (state.reviews||[]).filter(function(r){
+      if (r.status === "removed") return false;
+      if (Number(r.rating) !== 5) return false; // aqui é vitrine de depoimento, não log de reclamação (isso já está na tabela da aba Painel)
+      if (!r.text || !String(r.text).trim()) return false;
+      var fsa = r.firstSeenAt;
+      if (!fsa) return false;
+      return String(fsa).slice(0,10) >= cutoffIso;
+    }).map(function(r){
+      var fsa = new Date(r.firstSeenAt);
+      var daysAgo = Math.floor((now - fsa) / 86400000);
+      return {
+        name: r.author, rating: r.rating, text: r.text,
+        weeksAgo: Math.max(0, Math.floor(daysAgo/7)),
+        ownerReply: r.ownerReply || ""
+      };
+    }).sort(function(a,b){ return a.weeksAgo - b.weeksAgo; });
+  }
+
+  // Quantas avaliações ativas (de todas as semanas que tocam a janela) não tem
+  // texto — total ao vivo por semana (computeWeekLiveBreakdown) menos as que
+  // já aparecem com comentário na lista acima.
+  function computeNoTextCountForWindow(windowDays, textfulCount){
+    var now = new Date();
+    var cutoff = new Date(now);
+    cutoff.setDate(cutoff.getDate() - windowDays);
+    var cutoffIso = toISODate(cutoff);
+    var total = 0;
+    (state.weeks||[]).forEach(function(w){
+      if (!w.weekEnd || w.weekEnd < cutoffIso) return;
+      var live = computeWeekLiveBreakdown(w.weekStart, w.weekEnd);
+      if (live.hasIndividualData) total += live.total;
+    });
+    return Math.max(0, total - textfulCount);
+  }
+
   function renderComments(){
     var host = document.getElementById("commentsListHost");
     var foot = document.getElementById("commentsFootnote");
-    if (!state.comments.length){
-      host.innerHTML = '<p class="muted-small" style="margin:0;">Nenhum comentário registrado ainda.</p>';
+    var list = computeRecentComments(28);
+    if (!list.length){
+      host.innerHTML = '<p class="muted-small" style="margin:0;">Nenhum comentário registrado nas últimas semanas.</p>';
       foot.textContent = "";
       return;
     }
-    var list = state.comments.slice().sort(function(a,b){ return (a.weeksAgo||0) - (b.weeksAgo||0); });
     host.innerHTML = list.map(function(c){
       return '<div class="comment-card">'+
         '<div class="chead">'+
@@ -2128,7 +2286,10 @@
         (c.ownerReply ? '<div class="creply"><b>Resposta do Rango do Chef:</b> '+esc(c.ownerReply)+'</div>' : '')+
         '</div>';
     }).join("");
-    foot.textContent = state.extraRatedNoText ? state.extraRatedNoText : "";
+    var noText = computeNoTextCountForWindow(28, list.length);
+    foot.textContent = noText > 0
+      ? ("Além destes, mais " + noText + (noText===1 ? " avaliação" : " avaliações") + " no último mês vieram só com nota, sem comentário escrito.")
+      : "";
   }
 
   function renderLastUpdated(){
@@ -2291,6 +2452,9 @@
           renderAll();
         }, function(){ /* degrade silently */ });
 
+        // "comments" é uma coleção legada (populada manualmente em 2026-09, nunca
+        // mais atualizada) — a aba Comentários não usa mais state.comments pra
+        // renderizar (ver renderComments, que calcula direto de state.reviews).
         commentsCol = db.collection("comments");
         commentsCol.onSnapshot(function(qs){
           state.comments = qs.docs.map(function(d){
@@ -2301,9 +2465,6 @@
               ownerReply: data.ownerReply || ""
             };
           });
-          state.extraRatedNoText = state.comments.length
-            ? "Além destes, mais 3 avaliações no último mês vieram só com nota (5★, 5★, 5★), sem comentário escrito."
-            : "";
           renderAll();
         }, function(){ /* degrade silently */ });
 
