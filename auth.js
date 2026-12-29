@@ -8,6 +8,14 @@
  * Pra trocar uma senha ou os painéis de um tipo de usuário, edite o
  * objeto USERS abaixo e suba este arquivo de novo pro GitHub — não
  * precisa mexer em mais nada.
+ *
+ * Em cada painel (tempo-entrega.html, tempo-preparo.html,
+ * avaliacoes-ifood.html, avaliacoes-google.html, usuarios.html) este
+ * arquivo já pede a senha sozinho, assim que a página declara
+ * window.CENTRAL_PAGE_ID. No index.html (a central/menu) ninguém
+ * declara CENTRAL_PAGE_ID — em vez disso o próprio index.html chama
+ * window.CentralAuth.buildGate(...) com sua própria lógica, pra
+ * esconder os cards dos painéis que a senha digitada não libera.
  */
 (function () {
   "use strict";
@@ -19,22 +27,18 @@
     "369369": { label: "Entregadores", pages: ["tempo-entrega"] }
   };
 
-  var pageId = window.CENTRAL_PAGE_ID || "";
-
-  function userFor(pwd) {
+  function userFor(pwd, pageId) {
     var u = USERS[pwd];
     if (!u) return null;
     if (pageId && u.pages.indexOf(pageId) === -1) return null;
     return u;
   }
 
-  function removeGate() {
-    var gate = document.getElementById("cpAuthGate");
-    if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-    document.documentElement.style.overflow = "";
-  }
-
-  function buildGate() {
+  // Monta a tela de senha em tela cheia. `opts.onSubmit(pwd, helpers)` é
+  // chamado a cada tentativa; helpers.close() remove a tela (acesso ok),
+  // helpers.showError(msg) mostra o erro e limpa o campo.
+  function buildGate(opts) {
+    opts = opts || {};
     var wrap = document.createElement("div");
     wrap.id = "cpAuthGate";
     wrap.innerHTML =
@@ -59,7 +63,7 @@
       '<div class="cp-box">' +
       '<p class="cp-brand">Delivery Alliance &middot; central de pain&eacute;is</p>' +
       '<h1>Acesso restrito</h1>' +
-      '<p>Digite a senha para abrir este painel.</p>' +
+      '<p>' + (opts.message || "Digite a senha para abrir este painel.") + '</p>' +
       '<form id="cpAuthForm" autocomplete="off">' +
       '<input id="cpAuthInput" type="password" inputmode="numeric" placeholder="senha" autofocus>' +
       '<button type="submit">Entrar</button>' +
@@ -74,23 +78,52 @@
     var input = wrap.querySelector("#cpAuthInput");
     var err = wrap.querySelector("#cpAuthErr");
 
+    function close() {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      document.documentElement.style.overflow = "";
+    }
+    function showError(msg) {
+      err.textContent = msg || "Senha incorreta.";
+      input.value = "";
+      input.focus();
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var pwd = input.value.trim();
-      var u = userFor(pwd);
-      if (u) {
-        removeGate();
+      if (opts.onSubmit) {
+        opts.onSubmit(pwd, { close: close, showError: showError });
       } else {
-        err.textContent = "Senha incorreta ou sem acesso a este painel.";
-        input.value = "";
-        input.focus();
+        close();
+      }
+    });
+
+    return { close: close, showError: showError };
+  }
+
+  window.CentralAuth = {
+    USERS: USERS,
+    userFor: userFor,
+    buildGate: buildGate
+  };
+
+  // Comportamento automático: só roda sozinho em páginas que declaram
+  // window.CENTRAL_PAGE_ID (os 4 painéis + usuarios.html) — pede a senha
+  // sempre, em toda visita, e só libera se a senha abrir ESTA página
+  // específica. Não guarda nada entre uma abertura e outra. O index.html
+  // não declara CENTRAL_PAGE_ID e usa window.CentralAuth.buildGate direto
+  // (ver o script no fim do próprio index.html).
+  var pageId = window.CENTRAL_PAGE_ID;
+  if (pageId) {
+    buildGate({
+      onSubmit: function (pwd, helpers) {
+        var u = userFor(pwd, pageId);
+        if (u) {
+          helpers.close();
+        } else {
+          helpers.showError("Senha incorreta ou sem acesso a este painel.");
+        }
       }
     });
   }
-
-  // Executa imediatamente (o script fica logo no início do <body>, antes
-  // do resto do conteúdo ser desenhado) — sem esperar DOMContentLoaded,
-  // pra cobrir a tela antes de qualquer coisa aparecer. Pede a senha
-  // sempre, em toda visita — não guarda nada entre uma abertura e outra.
-  buildGate();
 })();

@@ -250,6 +250,8 @@
   }
 </style>
 
+<script src="auth.js"></script>
+
 <div class="page">
 
   <div class="strip">
@@ -262,11 +264,11 @@
     <p>Todos os painéis do Rango do Chef, hospedados aqui fora do Claude — qualquer pessoa com o link acessa sem precisar de conta. Esta versão é atualizada manualmente sempre que os dados mudam.</p>
   </header>
 
-  <section>
+  <section data-section>
     <p class="section-label">Rango do Chef <span class="section-count">4 painéis</span></p>
     <div class="grid">
 
-      <a class="card" href="tempo-entrega.html">
+      <a class="card" href="tempo-entrega.html" data-page="tempo-entrega">
         <div class="card-top">
           <div class="card-icon">🛵</div>
           <div class="card-meta">
@@ -281,7 +283,7 @@
         </div>
       </a>
 
-      <a class="card" href="tempo-preparo.html">
+      <a class="card" href="tempo-preparo.html" data-page="tempo-preparo">
         <div class="card-top">
           <div class="card-icon">🍳</div>
           <div class="card-meta">
@@ -296,7 +298,7 @@
         </div>
       </a>
 
-      <a class="card" href="avaliacoes-ifood.html">
+      <a class="card" href="avaliacoes-ifood.html" data-page="avaliacoes-ifood">
         <div class="card-top">
           <div class="card-icon">📊</div>
           <div class="card-meta">
@@ -311,7 +313,7 @@
         </div>
       </a>
 
-      <a class="card" href="avaliacoes-google.html">
+      <a class="card" href="avaliacoes-google.html" data-page="avaliacoes-google">
         <div class="card-top">
           <div class="card-icon">⭐</div>
           <div class="card-meta">
@@ -329,11 +331,11 @@
     </div>
   </section>
 
-  <section>
+  <section data-section>
     <p class="section-label">Administração <span class="section-count">1 painel</span></p>
     <div class="grid">
 
-      <a class="card" href="usuarios.html">
+      <a class="card" href="usuarios.html" data-page="usuarios">
         <div class="card-top">
           <div class="card-icon">🔐</div>
           <div class="card-meta">
@@ -350,7 +352,7 @@
     </div>
   </section>
 
-  <footer>4 painéis + administração · Rango do Chef / Delivery Alliance</footer>
+  <footer id="pageFooter">Rango do Chef / Delivery Alliance</footer>
 
 </div>
 
@@ -366,6 +368,49 @@
   }
   tick();
   setInterval(tick, 1000);
+
+  // Mostra só os painéis que a senha digitada libera (ver auth.js). A
+  // central inteira some atrás do cadeado até alguém digitar uma senha
+  // válida; o que não é liberado pra aquela senha nem aparece depois.
+  function pluralPainel(n){ return n === 1 ? "1 painel" : n + " painéis"; }
+
+  function applyAccess(allowedPages){
+    var cards = document.querySelectorAll(".card[data-page]");
+    cards.forEach(function(card){
+      if (allowedPages.indexOf(card.getAttribute("data-page")) === -1){
+        card.remove();
+      }
+    });
+
+    var total = 0;
+    document.querySelectorAll("[data-section]").forEach(function(section){
+      var remaining = section.querySelectorAll(".card").length;
+      if (remaining === 0){
+        section.remove();
+        return;
+      }
+      total += remaining;
+      var countEl = section.querySelector(".section-count");
+      if (countEl) countEl.textContent = pluralPainel(remaining);
+    });
+
+    var footer = document.getElementById("pageFooter");
+    if (footer) footer.textContent = pluralPainel(total) + " · Rango do Chef / Delivery Alliance";
+  }
+
+  if (window.CentralAuth){
+    window.CentralAuth.buildGate({
+      onSubmit: function (pwd, helpers) {
+        var u = window.CentralAuth.USERS[pwd];
+        if (u) {
+          applyAccess(u.pages);
+          helpers.close();
+        } else {
+          helpers.showError("Senha incorreta.");
+        }
+      }
+    });
+  }
 </script>
 
 </html>
