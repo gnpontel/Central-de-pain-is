@@ -9,13 +9,21 @@
  * objeto USERS abaixo e suba este arquivo de novo pro GitHub — não
  * precisa mexer em mais nada.
  *
+ * Como funciona a sessão: a primeira vez que alguém acerta uma senha
+ * (seja na central, index.html, seja direto num painel) ela fica
+ * guardada em sessionStorage — some sozinha quando a aba/o navegador é
+ * fechado, não é um "lembrar de verdade". Enquanto a aba estiver aberta,
+ * os outros painéis que essa senha libera não pedem senha de novo; um
+ * painel que ela NÃO libera continua pedindo normalmente.
+ *
  * Em cada painel (tempo-entrega.html, tempo-preparo.html,
  * avaliacoes-ifood.html, avaliacoes-google.html, usuarios.html) este
- * arquivo já pede a senha sozinho, assim que a página declara
+ * arquivo já cuida disso sozinho, assim que a página declara
  * window.CENTRAL_PAGE_ID. No index.html (a central/menu) ninguém
  * declara CENTRAL_PAGE_ID — em vez disso o próprio index.html chama
- * window.CentralAuth.buildGate(...) com sua própria lógica, pra
- * esconder os cards dos painéis que a senha digitada não libera.
+ * window.CentralAuth.buildGate(...)/getSessionPwd()/setSessionPwd(...)
+ * com sua própria lógica, pra esconder os cards dos painéis que a
+ * senha digitada não libera.
  */
 (function () {
   "use strict";
@@ -27,11 +35,23 @@
     "369369": { label: "Entregadores", name: "Camilo",  pages: ["tempo-entrega"] }
   };
 
+  var SESSION_KEY = "cpAuthSession";
+
   function userFor(pwd, pageId) {
     var u = USERS[pwd];
     if (!u) return null;
     if (pageId && u.pages.indexOf(pageId) === -1) return null;
     return u;
+  }
+
+  // Guarda/lê a senha válida da aba atual. Usa sessionStorage de
+  // propósito (não localStorage): some ao fechar a aba/o navegador, não
+  // vira um "lembrar" permanente entre visitas em dias diferentes.
+  function getSessionPwd() {
+    try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; }
+  }
+  function setSessionPwd(pwd) {
+    try { sessionStorage.setItem(SESSION_KEY, pwd); } catch (e) { /* sem storage disponível, segue sem sessão */ }
   }
 
   // Monta a tela de senha em tela cheia. `opts.onSubmit(pwd, helpers)` é
@@ -104,26 +124,34 @@
   window.CentralAuth = {
     USERS: USERS,
     userFor: userFor,
-    buildGate: buildGate
+    buildGate: buildGate,
+    getSessionPwd: getSessionPwd,
+    setSessionPwd: setSessionPwd
   };
 
   // Comportamento automático: só roda sozinho em páginas que declaram
-  // window.CENTRAL_PAGE_ID (os 4 painéis + usuarios.html) — pede a senha
-  // sempre, em toda visita, e só libera se a senha abrir ESTA página
-  // específica. Não guarda nada entre uma abertura e outra. O index.html
-  // não declara CENTRAL_PAGE_ID e usa window.CentralAuth.buildGate direto
-  // (ver o script no fim do próprio index.html).
+  // window.CENTRAL_PAGE_ID (os 4 painéis + usuarios.html). Primeiro olha
+  // se já existe uma senha válida pra ESTA página guardada na sessão da
+  // aba (sessionStorage) — se tiver, libera direto, sem pedir de novo.
+  // Senão, mostra a tela de senha; ao acertar, guarda na sessão (válida
+  // só até a aba/o navegador fechar) e libera. O index.html não declara
+  // CENTRAL_PAGE_ID e usa window.CentralAuth direto (ver o script no fim
+  // do próprio index.html).
   var pageId = window.CENTRAL_PAGE_ID;
   if (pageId) {
-    buildGate({
-      onSubmit: function (pwd, helpers) {
-        var u = userFor(pwd, pageId);
-        if (u) {
-          helpers.close();
-        } else {
-          helpers.showError("Senha incorreta ou sem acesso a este painel.");
+    var already = userFor(getSessionPwd(), pageId);
+    if (!already) {
+      buildGate({
+        onSubmit: function (pwd, helpers) {
+          var u = userFor(pwd, pageId);
+          if (u) {
+            setSessionPwd(pwd);
+            helpers.close();
+          } else {
+            helpers.showError("Senha incorreta ou sem acesso a este painel.");
+          }
         }
-      }
-    });
+      });
+    }
   }
 })();

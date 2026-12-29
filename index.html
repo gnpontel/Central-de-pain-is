@@ -409,23 +409,38 @@
     if (footer) footer.textContent = pluralPainel(total) + " · Rango do Chef / Delivery Alliance";
   }
 
+  function unlockAs(u){
+    applyAccess(u.pages);
+    var greeting = document.getElementById("greeting");
+    if (greeting && u.name) {
+      greeting.textContent = "Olá, " + u.name;
+      greeting.style.display = "block";
+    }
+  }
+
   if (window.CentralAuth){
-    window.CentralAuth.buildGate({
-      onSubmit: function (pwd, helpers) {
-        var u = window.CentralAuth.USERS[pwd];
-        if (u) {
-          applyAccess(u.pages);
-          var greeting = document.getElementById("greeting");
-          if (greeting && u.name) {
-            greeting.textContent = "Olá, " + u.name;
-            greeting.style.display = "block";
+    // Se essa aba já tem uma senha válida guardada (de uma visita
+    // anterior nesta mesma sessão, seja pela central ou por um painel
+    // direto), libera direto — não pede senha de novo.
+    var sessionPwd = window.CentralAuth.getSessionPwd();
+    var sessionUser = sessionPwd ? window.CentralAuth.USERS[sessionPwd] : null;
+
+    if (sessionUser){
+      unlockAs(sessionUser);
+    } else {
+      window.CentralAuth.buildGate({
+        onSubmit: function (pwd, helpers) {
+          var u = window.CentralAuth.USERS[pwd];
+          if (u) {
+            window.CentralAuth.setSessionPwd(pwd);
+            unlockAs(u);
+            helpers.close();
+          } else {
+            helpers.showError("Senha incorreta.");
           }
-          helpers.close();
-        } else {
-          helpers.showError("Senha incorreta.");
         }
-      }
-    });
+      });
+    }
   }
 </script>
 

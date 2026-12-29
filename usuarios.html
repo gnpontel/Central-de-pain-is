@@ -231,7 +231,7 @@
   </div>
 
   <div class="note">
-    <p style="margin:0 0 8px;"><b>Como isso funciona:</b> cada painel pede a senha toda vez que alguém abre a página (não fica lembrado de uma visita pra outra). É um filtro simples pra cada pessoa ver só o que é dela — não é uma proteção forte: quem souber abrir o código-fonte da página consegue ver o arquivo <code>auth.js</code> com todas as senhas e painéis, de qualquer uma das páginas. Serve pra organizar o acesso do dia a dia, não pra proteger informação sensível.</p>
+    <p style="margin:0 0 8px;"><b>Como isso funciona:</b> a senha só é pedida uma vez por aba — depois de acertar, os outros painéis que ela libera abrem direto, sem pedir de novo. Isso vale só enquanto a aba/o navegador estiver aberto: fechou e abriu de novo, pede a senha de novo (não fica lembrado de um dia pro outro). É um filtro simples pra cada pessoa ver só o que é dela — não é uma proteção forte: quem souber abrir o código-fonte da página consegue ver o arquivo <code>auth.js</code> com todas as senhas e painéis, de qualquer uma das páginas. Serve pra organizar o acesso do dia a dia, não pra proteger informação sensível.</p>
     <p style="margin:0;"><b>Pra trocar uma senha ou os painéis de alguém:</b> edite o arquivo <code>auth.js</code> (no mesmo repositório do GitHub) e suba a versão nova — não precisa mexer em mais nenhuma página.</p>
   </div>
 
