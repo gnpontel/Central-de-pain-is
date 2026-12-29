@@ -21,10 +21,10 @@
   "use strict";
 
   var USERS = {
-    "159159": { label: "Dono",         pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google", "usuarios"] },
-    "987654": { label: "Gerente",      pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google"] },
-    "456456": { label: "RH",           pages: ["avaliacoes-ifood", "avaliacoes-google"] },
-    "369369": { label: "Entregadores", pages: ["tempo-entrega"] }
+    "159159": { label: "Dono",         name: "Gabriel", pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google", "usuarios"] },
+    "987654": { label: "Gerente",      name: "Daniela", pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google"] },
+    "456456": { label: "RH",           name: "Larissa", pages: ["avaliacoes-ifood", "avaliacoes-google"] },
+    "369369": { label: "Entregadores", name: "Camilo",  pages: ["tempo-entrega"] }
   };
 
   function userFor(pwd, pageId) {

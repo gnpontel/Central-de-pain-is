@@ -123,6 +123,16 @@
     font-size:1rem;
     line-height:1.5;
   }
+  .greeting{
+    font-family:'IBM Plex Mono', ui-monospace, monospace;
+    font-size:.75rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 8px;
+    display:none;
+  }
 
   /* ---- sections ---- */
   .section-label{
@@ -260,6 +270,7 @@
   </div>
 
   <header>
+    <p class="greeting" id="greeting"></p>
     <h1>Central de Painéis</h1>
     <p>Todos os painéis do Rango do Chef, hospedados aqui fora do Claude — qualquer pessoa com o link acessa sem precisar de conta. Esta versão é atualizada manualmente sempre que os dados mudam.</p>
   </header>
@@ -404,6 +415,11 @@
         var u = window.CentralAuth.USERS[pwd];
         if (u) {
           applyAccess(u.pages);
+          var greeting = document.getElementById("greeting");
+          if (greeting && u.name) {
+            greeting.textContent = "Olá, " + u.name;
+            greeting.style.display = "block";
+          }
           helpers.close();
         } else {
           helpers.showError("Senha incorreta.");
