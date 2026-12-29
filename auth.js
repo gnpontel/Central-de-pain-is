@@ -6,8 +6,16 @@
  * evitar que alguém sem a senha certa veja painéis que não são dele.
  *
  * Pra trocar uma senha ou os painéis de um tipo de usuário, edite o
- * objeto USERS abaixo e suba este arquivo de novo pro GitHub — não
- * precisa mexer em mais nada.
+ * objeto USERS abaixo e suba este arquivo de novo pro GitHub.
+ *
+ * IMPORTANTE (cache do navegador): todas as páginas carregam este
+ * arquivo como "auth.js?v=4" (não só "auth.js"). O "?v=4" existe só
+ * pra forçar o navegador a baixar a versão nova em vez de reusar uma
+ * cópia antiga guardada em cache — sem isso, dava pra abrir duas
+ * páginas do site e cada uma rodar uma versão diferente deste arquivo
+ * (foi o que causou pedir senha 2x em 29/12/2026). Toda vez que este
+ * arquivo mudar de novo, aumente esse número (v=5, v=6...) em TODOS os
+ * arquivos HTML que têm `<script src="auth.js?v=...">`.
  *
  * Como funciona a sessão: a primeira vez que alguém acerta uma senha
  * (seja na central, index.html, seja direto num painel) ela fica
