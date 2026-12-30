@@ -130,6 +130,12 @@
   .mcell .mq{ color:rgba(23,20,15,0.72); font-weight:500; font-size:9px; line-height:1.15; }
   .mcell.flag-slow{ box-shadow:inset 0 0 0 2px var(--slow); }
   .mcell.flag-fast{ box-shadow:inset 0 0 0 2px var(--fast); }
+  .mcell.row-best, .mcell.row-worst{ position:relative; transform:scale(1.04); z-index:1; }
+  .mcell.row-best{ box-shadow:0 0 0 2px #fff, 0 0 0 4px #0fae7a !important; }
+  .mcell.row-worst{ box-shadow:0 0 0 2px #fff, 0 0 0 4px #c41e1e !important; }
+  .mcell.row-best::after, .mcell.row-worst::after{ position:absolute; top:-7px; right:-5px; font-size:9px; line-height:13px; width:13px; height:13px; border-radius:50%; color:#fff; font-weight:800; text-align:center; }
+  .mcell.row-best::after{ content:'▲'; background:#0fae7a; }
+  .mcell.row-worst::after{ content:'▼'; background:#c41e1e; }
   .mcell.empty{ background:var(--panel-3); color:var(--muted-2); }
 
   /* Detail table */
@@ -560,6 +566,12 @@ table.daily td:first-child{ text-align:left; color:var(--text); }
   .mcell .mq{ color:rgba(23,20,15,0.72); font-weight:500; font-size:9px; line-height:1.15; }
   .mcell.flag-slow{ box-shadow:inset 0 0 0 2px var(--slow); }
   .mcell.flag-fast{ box-shadow:inset 0 0 0 2px var(--fast); }
+  .mcell.row-best, .mcell.row-worst{ position:relative; transform:scale(1.04); z-index:1; }
+  .mcell.row-best{ box-shadow:0 0 0 2px #fff, 0 0 0 4px #0fae7a !important; }
+  .mcell.row-worst{ box-shadow:0 0 0 2px #fff, 0 0 0 4px #c41e1e !important; }
+  .mcell.row-best::after, .mcell.row-worst::after{ position:absolute; top:-7px; right:-5px; font-size:9px; line-height:13px; width:13px; height:13px; border-radius:50%; color:#fff; font-weight:800; text-align:center; }
+  .mcell.row-best::after{ content:'▲'; background:#0fae7a; }
+  .mcell.row-worst::after{ content:'▼'; background:#c41e1e; }
   .mcell.empty{ background:var(--panel-3); color:var(--muted-2); }
   .mcell.best-hour{ box-shadow:inset 0 0 0 2px var(--gold); }
   .mcell.outlier-cell{ background:repeating-linear-gradient(135deg, var(--panel-3), var(--panel-3) 5px, var(--slow) 5px, var(--slow) 6px); color:var(--muted-2); opacity:.75; }
@@ -967,7 +979,7 @@ table.pace-daily .meta-min.miss{ color:var(--muted-2); }
   <div class="panel">
     <div class="panel-head">
       <div class="panel-title">Matriz mensal — tempo médio por horário</div>
-      <div class="panel-note">Mesma lógica da matriz da aba "Tempo de Preparo Mensal", mas cada célula é a média do <b>mês inteiro</b> naquele horário (não de um dia específico). Contorno <b style="color:var(--slow)">laranja</b> = mês bem mais lento que o normal para aquele horário; <b style="color:var(--fast)">verde</b> = bem mais rápido.</div>
+      <div class="panel-note">Cada célula é a média do <b>mês inteiro</b> naquele horário. A cor segue a <b>meta de tempo da bonificação</b> de cada horário (linhas Bom/Ruim no topo): <b style="color:#4fd1a5">verde</b> = Bom, <b style="color:#f4b740">amarelo</b> = Médio (entre as duas metas), <b style="color:#f0553b">vermelho</b> = Ruim. Horário sem meta (15h) fica cinza. Em cada mês, <b style="color:#0fae7a">▲</b> marca o horário com melhor tempo e <b style="color:#c41e1e">▼</b> o com pior. Contorno <b style="color:var(--slow)">laranja</b> = mês bem mais lento que o normal para aquele horário; <b style="color:var(--fast)">verde</b> = bem mais rápido.</div>
     </div>
     <div class="matrix-wrap">
       <table class="pp-matrix" id="anual-matrix-table"></table>
@@ -1092,7 +1104,7 @@ table.pace-daily .meta-min.miss{ color:var(--muted-2); }
   <div class="panel">
     <div class="panel-head">
       <div class="panel-title">Matriz completa — <span id="matrix-mes-label"></span></div>
-      <div class="panel-note">Cada célula: tempo médio e quantidade de pedidos daquele dia específico naquele horário. Contorno <b style="color:var(--slow)">laranja</b> = bem mais lento que o normal para aquele horário; <b style="color:var(--fast)">verde</b> = bem mais rápido que o normal. Nos cabeçalhos, o horário marcado <b style="color:var(--slow)">"mais lento"</b> é o de maior tempo médio (ponderado pela quantidade de pedidos) no mês inteiro naquele turno, e <b style="color:var(--fast)">"mais rápido"</b> é o de menor tempo médio — um par por turno (dia e noite). As três colunas fixas <b>Turno Dia</b>, <b>Turno Noite</b> e <b>Total</b> (ao lado do dia) mostram a quantidade de pedidos daquele dia em cada turno e o total do dia — a soma de Turno Dia + Turno Noite pode ficar um pouco abaixo do Total quando há pedidos registrados fora da janela de horários dos dois turnos. As quatro últimas linhas resumem o mês inteiro, coluna por coluna (horário por horário): <b>Dia recorde</b> (o dia daquele horário que teve a maior quantidade de pedidos, com contorno <span style="color:var(--gold)">dourado</span>, mostrando o dia e o tempo médio desse mesmo dia), <b>Melhor tempo</b> (o dia daquele horário que teve o tempo mais rápido do mês), <b>Tempo médio do horário</b> (a média ponderada daquele horário ao longo do mês inteiro, mesma métrica usada na marcação do cabeçalho — mas mostrada em todas as colunas, não só nos 2 extremos) e <b>Pior tempo</b> (o dia daquele horário que teve o tempo mais lento do mês, com contorno <span style="color:var(--slow)">vermelho</span>). Células com a listra <span style="color:var(--slow)">vermelha</span> e valor riscado são <b>outliers descartados</b> (tempo acima de 1 hora, provável erro de registro da operação) — continuam visíveis pra transparência, mas não entram em nenhuma média, comparação ou classificação do painel.</div>
+      <div class="panel-note">Cada célula: tempo médio e quantidade de pedidos daquele dia específico naquele horário. A cor segue a <b>meta de tempo da bonificação</b> do horário (linhas Bom/Ruim no topo): <b style="color:#4fd1a5">verde</b> = Bom, <b style="color:#f4b740">amarelo</b> = Médio, <b style="color:#f0553b">vermelho</b> = Ruim; horário sem meta (15h) fica cinza. Em cada linha, <b style="color:#0fae7a">▲</b> marca o melhor tempo e <b style="color:#c41e1e">▼</b> o pior. Contorno <b style="color:var(--slow)">laranja</b> = bem mais lento que o normal para aquele horário; <b style="color:var(--fast)">verde</b> = bem mais rápido que o normal. Nos cabeçalhos, o horário marcado <b style="color:var(--slow)">"mais lento"</b> é o de maior tempo médio (ponderado pela quantidade de pedidos) no mês inteiro naquele turno, e <b style="color:var(--fast)">"mais rápido"</b> é o de menor tempo médio — um par por turno (dia e noite). As três colunas fixas <b>Turno Dia</b>, <b>Turno Noite</b> e <b>Total</b> (ao lado do dia) mostram a quantidade de pedidos daquele dia em cada turno e o total do dia — a soma de Turno Dia + Turno Noite pode ficar um pouco abaixo do Total quando há pedidos registrados fora da janela de horários dos dois turnos. As quatro últimas linhas resumem o mês inteiro, coluna por coluna (horário por horário): <b>Dia recorde</b> (o dia daquele horário que teve a maior quantidade de pedidos, com contorno <span style="color:var(--gold)">dourado</span>, mostrando o dia e o tempo médio desse mesmo dia), <b>Melhor tempo</b> (o dia daquele horário que teve o tempo mais rápido do mês), <b>Tempo médio do horário</b> (a média ponderada daquele horário ao longo do mês inteiro, mesma métrica usada na marcação do cabeçalho — mas mostrada em todas as colunas, não só nos 2 extremos) e <b>Pior tempo</b> (o dia daquele horário que teve o tempo mais lento do mês, com contorno <span style="color:var(--slow)">vermelho</span>). Células com a listra <span style="color:var(--slow)">vermelha</span> e valor riscado são <b>outliers descartados</b> (tempo acima de 1 hora, provável erro de registro da operação) — continuam visíveis pra transparência, mas não entram em nenhuma média, comparação ou classificação do painel.</div>
     </div>
     <div class="matrix-wrap">
       <table class="pp-matrix" id="matrix-table"></table>
@@ -1272,7 +1284,7 @@ table.pace-daily .meta-min.miss{ color:var(--muted-2); }
   <div class="panel">
     <div class="panel-head">
       <div class="panel-title">Matriz dia × horário (5 em 5 min) — Turno Dia — <span id="detalhe-matrix-dia-mes-label"></span></div>
-      <div class="panel-note">Cada célula: tempo médio de preparo daquele dia naquele intervalo de 5 minutos. Role pra o lado pra ver o turno inteiro.</div>
+      <div class="panel-note">Cada célula: tempo médio de preparo daquele dia naquele intervalo de 5 minutos. A cor segue a <b>meta de tempo da bonificação</b> da hora do intervalo (linhas Bom/Ruim no topo): <b style="color:#4fd1a5">verde</b> = Bom, <b style="color:#f4b740">amarelo</b> = Médio, <b style="color:#f0553b">vermelho</b> = Ruim; horário sem meta (15h) fica cinza. Em cada linha, <b style="color:#0fae7a">▲</b> marca o melhor tempo e <b style="color:#c41e1e">▼</b> o pior.  Role pra o lado pra ver o turno inteiro.</div>
     </div>
     <div class="matrix-wrap">
       <table class="pp-matrix" id="detalhe-matrix-dia-table"></table>
@@ -1282,7 +1294,7 @@ table.pace-daily .meta-min.miss{ color:var(--muted-2); }
   <div class="panel">
     <div class="panel-head">
       <div class="panel-title">Matriz dia × horário (5 em 5 min) — Turno Noite — <span id="detalhe-matrix-noite-mes-label"></span></div>
-      <div class="panel-note">Cada célula: tempo médio de preparo daquele dia naquele intervalo de 5 minutos. Role pra o lado pra ver o turno inteiro.</div>
+      <div class="panel-note">Cada célula: tempo médio de preparo daquele dia naquele intervalo de 5 minutos. A cor segue a <b>meta de tempo da bonificação</b> da hora do intervalo (linhas Bom/Ruim no topo): <b style="color:#4fd1a5">verde</b> = Bom, <b style="color:#f4b740">amarelo</b> = Médio, <b style="color:#f0553b">vermelho</b> = Ruim; horário sem meta (15h) fica cinza. Em cada linha, <b style="color:#0fae7a">▲</b> marca o melhor tempo e <b style="color:#c41e1e">▼</b> o pior.  Role pra o lado pra ver o turno inteiro.</div>
     </div>
     <div class="matrix-wrap">
       <table class="pp-matrix" id="detalhe-matrix-noite-table"></table>
@@ -1420,8 +1432,15 @@ table.pace-daily .meta-min.miss{ color:var(--muted-2); }
           inteiro ou um dia específico — junto com o filtro de turno (Dia todo / Dia / Noite).
           A dica do ponto mostra só o tempo médio e "X pedidos no intervalo" (antes dizia "no mês").
           Com um dia selecionado, a média do mês (mesmo turno) aparece tracejada no mesmo gráfico
-          pra comparar; botão "― ― Média do mês" no canto direito liga/desliga. */
-const PANEL_VERSION = 'v3.6';
+          pra comparar; botão "― ― Média do mês" no canto direito liga/desliga.
+   v3.7 — (2026-12-29) Matriz mensal (aba Anual): cores pela meta de tempo da bonificação de cada
+          horário — verde Bom, amarelo Médio, vermelho Ruim (15h sem meta = cinza) — e duas linhas
+          no topo com as metas Bom (<) e Ruim (≥) de cada horário.
+   v3.8 — (2026-12-29) mesmas cores e linhas de meta na Matriz completa (Diário por hora, inclusive
+          as linhas de resumo) e nas matrizes de 5 em 5 min (meta da hora do intervalo).
+   v3.9 — (2026-12-29) em cada linha das matrizes (dia, ou mês na Mensal), o melhor tempo ganha contorno
+          verde com ▲ e o pior tempo contorno vermelho com ▼. */
+const PANEL_VERSION = 'v3.9';
 document.getElementById('panel-version-tag').textContent = PANEL_VERSION;
 
 
@@ -1470,6 +1489,30 @@ window.CURRENT_PREPARO_DETAIL_DATA = BASELINE_PREPARO_DETAIL_DATA;
 window.OUTLIER_TIME_CAP_SEC = 3600;
 window.__isOutlierCell = function(c){ return !!(c && c.tempo_seg > window.OUTLIER_TIME_CAP_SEC); };
 window.__validTimeCell = function(c){ return !!(c && c.tempo_seg <= window.OUTLIER_TIME_CAP_SEC) ? c : null; };
+
+/* ---------- Metas de tempo da bonificação (mesmas do painel Bonificação Gerência) ----------
+   Em minutos, por hora: Bom < bom · Médio entre as duas · Ruim ≥ ruim. Usadas pra colorir as matrizes
+   (Mensal, Diário por hora e Diário a cada 5 min). 15h não tem meta (cinza). */
+window.__BONUS_META = {'10:00':{bom:4,ruim:5},'11:00':{bom:8,ruim:9},'12:00':{bom:8,ruim:10},'13:00':{bom:6,ruim:7},'14:00':{bom:6,ruim:7},
+  '17:00':{bom:4,ruim:5},'18:00':{bom:4,ruim:5},'19:00':{bom:5,ruim:6},'20:00':{bom:5,ruim:6},'21:00':{bom:5,ruim:6},'22:00':{bom:4,ruim:5}};
+window.__META_COR = {bom:'#4fd1a5', medio:'#f4b740', ruim:'#f0553b', sem:'#8a8578'};
+window.__metaOf = function(hk){ return window.__BONUS_META[String(hk).slice(0,2)+':00'] || null; };
+window.__metaClass = function(hk, seg){ const mt=window.__metaOf(hk); if(!mt||seg==null) return 'sem'; const min=seg/60; return min<mt.bom ? 'bom' : (min>=mt.ruim ? 'ruim' : 'medio'); };
+window.__metaColor = function(hk, seg){ return window.__META_COR[window.__metaClass(hk, seg)]; };
+// marca o melhor (mais rápido) e o pior (mais lento) tempo de cada linha da matriz: entries = [[chave, segundos], ...]
+window.__rowExtremes = function(entries){
+  const v = entries.filter(e=>e[1]!=null); if(v.length<2) return {best:null, worst:null};
+  let b=v[0], w=v[0]; v.forEach(e=>{ if(e[1]<b[1]) b=e; if(e[1]>w[1]) w=e; });
+  return b[1]===w[1] ? {best:null, worst:null} : {best:b[0], worst:w[0]};
+};
+window.__rowCls = function(ext, k){ return ext.best===k ? ' row-best' : (ext.worst===k ? ' row-worst' : ''); };
+window.__rowTip = function(ext, k, quem){ return ext.best===k ? ` — melhor tempo ${quem}` : (ext.worst===k ? ` — pior tempo ${quem}` : ''); };
+window.__metaLabel = function(hk, seg){ return {bom:'Bom', medio:'Médio', ruim:'Ruim', sem:'sem meta'}[window.__metaClass(hk, seg)]; };
+window.__metaHeadRows = function(cols, lead){ // cols: lista de chaves de horário; lead: html das células iniciais vazias
+  const row = (tipo)=> '<tr class="meta-row"><th style="font-size:10px;text-align:right;white-space:nowrap;color:'+window.__META_COR[tipo]+'">'+(tipo==='bom'?'Bom &lt;':'Ruim ≥')+'</th>'+(lead||'') +
+    cols.map(hk=>{ const mt=window.__metaOf(hk); return mt ? '<th style="font-size:10px;color:'+window.__META_COR[tipo]+'">'+(tipo==='bom'?mt.bom:mt.ruim)+' min</th>' : '<th style="font-size:10px;color:var(--muted-2)">—</th>'; }).join('') + '</tr>';
+  return row('bom') + row('ruim');
+};
 
 
 } catch(e) { console.error('Erro ao carregar dados base (Tempo de Preparo):', e); }
@@ -2197,7 +2240,7 @@ function renderMatrix(m, allHours){
         title = ` title="Horário mais rápido do mês no turno ${a.turno.toLowerCase()} — tempo médio ${fmtSec(ext.fastestMean)}"`;
       }
       return `<th class="turno-${a.turno.toLowerCase()}${cls}"${title}>${a.h}h${badge}</th>`;
-    }).join('') + '</tr></thead>';
+    }).join('') + '</tr>' + window.__metaHeadRows(allHours.map(a=>a.h), '<th></th><th></th><th></th>') + '</thead>';
 
   // células outlier ficam de fora do gMin/gMax do heatmap (senão distorceriam a escala de cor de todas as outras células)
   const allTimes = [];
@@ -2213,6 +2256,7 @@ function renderMatrix(m, allHours){
       `<td class="qty-cell col-dia">${dayDiaQtd.toLocaleString('pt-BR')}</td>` +
       `<td class="qty-cell col-noite">${dayNoiteQtd.toLocaleString('pt-BR')}</td>` +
       `<td class="qty-cell col-total">${dayTotalQtd.toLocaleString('pt-BR')}</td>`;
+    const rowExt = window.__rowExtremes(allHours.map(({h,turno})=>{ const c=d.cells[cellKey(h,turno)]; return [cellKey(h,turno), (c && !window.__isOutlierCell(c)) ? c.tempo_seg : null]; }));
     allHours.forEach(({h,turno})=>{
       const key = cellKey(h,turno);
       const c = d.cells[key];
@@ -2223,15 +2267,14 @@ function renderMatrix(m, allHours){
         </div></td>`;
         return;
       }
-      const tNorm = Math.max(0,Math.min(1,(c.tempo_seg-gMin)/((gMax-gMin)||1)));
-      const bg = heatColor(tNorm);
+      const bg = window.__metaColor(h, c.tempo_seg);
       const stat = colStats[key];
       let flag = '';
       if(stat.std>0){
         const z = (c.tempo_seg-stat.mean)/stat.std;
         if(z>1.3) flag='flag-slow'; else if(z<-1.3) flag='flag-fast';
       }
-      tbody += `<td><div class="mcell ${flag}" style="background:${bg}" title="${d.dia} ${h}h ${turno} — ${fmtSec(c.tempo_seg)}, ${c.qtd} pedidos">
+      tbody += `<td><div class="mcell ${flag}${window.__rowCls(rowExt,key)}" style="background:${bg}" title="${d.dia} ${h}h ${turno} — ${fmtSec(c.tempo_seg)}, ${c.qtd} pedidos — meta da bonificação: ${window.__metaLabel(h, c.tempo_seg)}${window.__rowTip(rowExt,key,'do dia')}">
         <span class="mt">${fmtSec(c.tempo_seg)}</span><span class="mq">${c.qtd} ped.</span>
       </div></td>`;
     });
@@ -2248,7 +2291,7 @@ function renderMatrix(m, allHours){
       if(c && (best===null || c.qtd>best.qtd)) best = { ...c, dia: d.dia, dia_semana: d.dia_semana };
     });
     if(!best){ tbody += `<td><div class="mcell empty">—</div></td>`; return; }
-    tbody += `<td><div class="mcell best-hour" style="background:${heatColor(0.5)}" title="Dia com mais pedidos às ${h}h (${turno.toLowerCase()}) no mês: ${best.dia} (${best.dia_semana}) — ${best.qtd} pedidos, ${fmtSec(best.tempo_seg)}">
+    tbody += `<td><div class="mcell best-hour" style="background:${window.__metaColor(h, best.tempo_seg)}" title="Dia com mais pedidos às ${h}h (${turno.toLowerCase()}) no mês: ${best.dia} (${best.dia_semana}) — ${best.qtd} pedidos, ${fmtSec(best.tempo_seg)}">
       <span class="mt">${best.dia}</span><span class="mq">${best.qtd} ped. · ${fmtSec(best.tempo_seg)}</span>
     </div></td>`;
   });
@@ -2264,7 +2307,7 @@ function renderMatrix(m, allHours){
       if(c && !window.__isOutlierCell(c) && (best===null || c.tempo_seg<best.tempo_seg)) best = { ...c, dia: d.dia, dia_semana: d.dia_semana };
     });
     if(!best){ tbody += `<td><div class="mcell empty">—</div></td>`; return; }
-    tbody += `<td><div class="mcell" style="background:${heatColor(0)}" title="Melhor tempo de ${h}h (${turno.toLowerCase()}) no mês: ${best.dia} (${best.dia_semana}) — ${fmtSec(best.tempo_seg)}, ${best.qtd} pedidos">
+    tbody += `<td><div class="mcell" style="background:${window.__metaColor(h, best.tempo_seg)}" title="Melhor tempo de ${h}h (${turno.toLowerCase()}) no mês: ${best.dia} (${best.dia_semana}) — ${fmtSec(best.tempo_seg)}, ${best.qtd} pedidos">
       <span class="mt">${fmtSec(best.tempo_seg)}</span><span class="mq">${best.qtd} ped. · ${best.dia}</span>
     </div></td>`;
   });
@@ -2282,7 +2325,7 @@ function renderMatrix(m, allHours){
     const ext = extByTurno[turno];
     const isSlowest = ext.slowest===h, isFastest = ext.fastest===h;
     const cls = isSlowest ? 'worst-hour' : isFastest ? 'best-hour' : '';
-    tbody += `<td><div class="mcell ${cls}" style="background:${heatColor(0.5)}" title="Tempo médio de ${h}h (${turno.toLowerCase()}) ao longo do mês inteiro (ponderado por quantidade, outliers excluídos): ${fmtSec(wa.time)}, ${wa.qtd.toLocaleString('pt-BR')} pedidos">
+    tbody += `<td><div class="mcell ${cls}" style="background:${window.__metaColor(h, wa.time)}" title="Tempo médio de ${h}h (${turno.toLowerCase()}) ao longo do mês inteiro (ponderado por quantidade, outliers excluídos): ${fmtSec(wa.time)}, ${wa.qtd.toLocaleString('pt-BR')} pedidos">
       <span class="mt">${fmtSec(wa.time)}</span><span class="mq">${wa.qtd.toLocaleString('pt-BR')} ped.</span>
     </div></td>`;
   });
@@ -2299,7 +2342,7 @@ function renderMatrix(m, allHours){
       if(c && !window.__isOutlierCell(c) && (worst===null || c.tempo_seg>worst.tempo_seg)) worst = { ...c, dia: d.dia, dia_semana: d.dia_semana };
     });
     if(!worst){ tbody += `<td><div class="mcell empty">—</div></td>`; return; }
-    tbody += `<td><div class="mcell worst-hour" style="background:${heatColor(1)}" title="Pior (mais lento) tempo de ${h}h (${turno.toLowerCase()}) no mês, descontando outliers: ${worst.dia} (${worst.dia_semana}) — ${fmtSec(worst.tempo_seg)}, ${worst.qtd} pedidos">
+    tbody += `<td><div class="mcell worst-hour" style="background:${window.__metaColor(h, worst.tempo_seg)}" title="Pior (mais lento) tempo de ${h}h (${turno.toLowerCase()}) no mês, descontando outliers: ${worst.dia} (${worst.dia_semana}) — ${fmtSec(worst.tempo_seg)}, ${worst.qtd} pedidos">
       <span class="mt">${fmtSec(worst.tempo_seg)}</span><span class="mq">${worst.qtd} ped. · ${worst.dia}</span>
     </div></td>`;
   });
@@ -2383,8 +2426,15 @@ function renderAnualMatrix(){
   const insightEl = document.getElementById('anual-insight-matrix');
   if(!table) return;
   const allHours = [...DIA_CORE.map(h=>({h,turno:'DIA'})), ...NOITE_CORE.map(h=>({h,turno:'NOITE'}))];
+  // metas de tempo da bonificação (mesmas do painel Bonificação Gerência), em minutos: Bom < bom · Ruim ≥ ruim
+  const BONUS_META = {'10:00':{bom:4,ruim:5},'11:00':{bom:8,ruim:9},'12:00':{bom:8,ruim:10},'13:00':{bom:6,ruim:7},'14:00':{bom:6,ruim:7},
+    '17:00':{bom:4,ruim:5},'18:00':{bom:4,ruim:5},'19:00':{bom:5,ruim:6},'20:00':{bom:5,ruim:6},'21:00':{bom:5,ruim:6},'22:00':{bom:4,ruim:5}};
+  const META_COR = {bom:'#4fd1a5', medio:'#f4b740', ruim:'#f0553b', sem:'#8a8578'};
+  const metaClass = (h, seg)=>{ const mt=BONUS_META[h]; if(!mt) return 'sem'; const min=seg/60; return min<mt.bom ? 'bom' : (min>=mt.ruim ? 'ruim' : 'medio'); };
+  const metaRow = (tipo)=> '<tr class="meta-row"><th style="font-size:10px;text-align:right;white-space:nowrap;color:'+META_COR[tipo]+'">'+(tipo==='bom'?'Bom &lt;':'Ruim ≥')+'</th><th></th>' +
+    allHours.map(a=>{ const mt=BONUS_META[a.h]; return mt ? `<th style="font-size:10px;color:${META_COR[tipo]}">${tipo==='bom'?mt.bom:mt.ruim} min</th>` : '<th style="font-size:10px;color:var(--muted-2)">—</th>'; }).join('') + '</tr>';
   const thead = '<thead><tr><th></th><th class="qty-col-header">Pedidos</th>' +
-    allHours.map(a=>`<th class="turno-${a.turno.toLowerCase()}">${a.h}h</th>`).join('') + '</tr></thead>';
+    allHours.map(a=>`<th class="turno-${a.turno.toLowerCase()}">${a.h}h</th>`).join('') + '</tr>' + metaRow('bom') + metaRow('ruim') + '</thead>';
 
   const monthCells = DATA.months.map(m=>{
     const cells = {};
@@ -2409,13 +2459,15 @@ function renderAnualMatrix(){
   const flagged = [];
   let tbody = '<tbody>';
   monthCells.forEach(({m, cells})=>{
+    const rowExt = window.__rowExtremes(allHours.map(({h,turno})=>[cellKey(h,turno), cells[cellKey(h,turno)].time]));
     tbody += `<tr><td class="day-cell">${m.mes_nome.slice(0,3)}<span>${monthYearLabel(m).split('/')[1]}</span></td><td class="qty-cell">${m.total_qtd.toLocaleString('pt-BR')}</td>`;
     allHours.forEach(({h,turno})=>{
       const key = cellKey(h,turno);
       const c = cells[key];
       if(c.time==null){ tbody += `<td><div class="mcell empty">—</div></td>`; return; }
-      const tNorm = Math.max(0,Math.min(1,(c.time-gMin)/((gMax-gMin)||1)));
-      const bg = heatColor(tNorm);
+      const mc = metaClass(h, c.time);
+      const bg = META_COR[mc];
+      const mcLabel = {bom:'Bom', medio:'Médio', ruim:'Ruim', sem:'sem meta'}[mc];
       const stat = colStats[key];
       let flag = '';
       if(stat.std>0){
@@ -2423,7 +2475,7 @@ function renderAnualMatrix(){
         if(z>1.3){ flag='flag-slow'; flagged.push({mes:m.mes_nome, h, turno, z, tempo:c.time, qtd:c.qtd}); }
         else if(z<-1.3) flag='flag-fast';
       }
-      tbody += `<td><div class="mcell ${flag}" style="background:${bg}" title="${m.mes_nome} ${h}h ${turno} — ${fmtSec(c.time)}, ${c.qtd.toLocaleString('pt-BR')} pedidos">
+      tbody += `<td><div class="mcell ${flag}${window.__rowCls(rowExt,key)}" style="background:${bg}" title="${m.mes_nome} ${h}h ${turno} — ${fmtSec(c.time)}, ${c.qtd.toLocaleString('pt-BR')} pedidos — meta da bonificação: ${mcLabel}${window.__rowTip(rowExt,key,'do mês')}">
         <span class="mt">${fmtSec(c.time)}</span><span class="mq">${c.qtd.toLocaleString('pt-BR')} ped.</span>
       </div></td>`;
     });
@@ -2893,17 +2945,17 @@ function renderBucketMatrix(tableId, days, turno, buckets){
   cellsByDay.forEach(({byBucket})=> buckets.forEach(b=>{ const c = byBucket[b]; if(c) allTimes.push(c.sum/c.qtd); }));
   const gMin = allTimes.length ? Math.min(...allTimes) : 0, gMax = allTimes.length ? Math.max(...allTimes) : 1;
   const headerRow = '<tr><th></th>' + buckets.map(b=>`<th>${b}</th>`).join('') + '</tr>';
-  const thead = '<thead>' + headerRow + '</thead>';
+  const thead = '<thead>' + headerRow + window.__metaHeadRows(buckets, '') + '</thead>';
   const tfoot = '<tfoot>' + headerRow + '</tfoot>';
   let tbody = '<tbody>';
   cellsByDay.forEach(({d,byBucket})=>{
     tbody += `<tr><td class="day-cell">${d.dia}<span>${d.dia_semana}</span></td>`;
+    const rowExt = window.__rowExtremes(buckets.map(b=>[b, byBucket[b] ? byBucket[b].sum/byBucket[b].qtd : null]));
     buckets.forEach(b=>{
       const c = byBucket[b];
       if(!c){ tbody += '<td><div class="mcell empty">—</div></td>'; return; }
       const avg = c.sum/c.qtd;
-      const t = (avg-gMin)/((gMax-gMin)||1);
-      tbody += `<td><div class="mcell" style="background:${heatColorD(t)}" title="${d.dia} ${b} — ${fmtSecD(avg)}, ${c.qtd} pedidos">
+      tbody += `<td><div class="mcell${window.__rowCls(rowExt,b)}" style="background:${window.__metaColor(b, avg)}" title="${d.dia} ${b} — ${fmtSecD(avg)}, ${c.qtd} pedidos — meta da bonificação (${b.slice(0,2)}h): ${window.__metaLabel(b, avg)}${window.__rowTip(rowExt,b,'do dia neste turno')}">
         <span class="mt">${fmtSecCompactD(avg)}</span><span class="mq">${c.qtd} ped.</span>
       </div></td>`;
     });
