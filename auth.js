@@ -9,11 +9,12 @@
  * objeto USERS abaixo e suba este arquivo de novo pro GitHub.
  *
  * IMPORTANTE (cache do navegador): todas as páginas carregam este
- * arquivo como "auth.js?v=4" (não só "auth.js"). O "?v=4" existe só
+ * arquivo como "auth.js?v=5" (não só "auth.js"). O "?v=5" existe só
  * pra forçar o navegador a baixar a versão nova em vez de reusar uma
  * cópia antiga guardada em cache — sem isso, dava pra abrir duas
  * páginas do site e cada uma rodar uma versão diferente deste arquivo
- * (foi o que causou pedir senha 2x em 29/12/2026). Toda vez que este
+ * (foi o que causou pedir senha 2x em 29/12/2026). v=5 em 30/12/2026:
+ * entrou o painel Bonificação Gerência, só para Dono e Gerente. Toda vez que este
  * arquivo mudar de novo, aumente esse número (v=5, v=6...) em TODOS os
  * arquivos HTML que têm `<script src="auth.js?v=...">`.
  *
@@ -25,7 +26,8 @@
  * painel que ela NÃO libera continua pedindo normalmente.
  *
  * Em cada painel (tempo-entrega.html, tempo-preparo.html,
- * avaliacoes-ifood.html, avaliacoes-google.html, usuarios.html) este
+ * avaliacoes-ifood.html, avaliacoes-google.html, bonificacao-gerencia.html,
+ * usuarios.html) este
  * arquivo já cuida disso sozinho, assim que a página declara
  * window.CENTRAL_PAGE_ID. No index.html (a central/menu) ninguém
  * declara CENTRAL_PAGE_ID — em vez disso o próprio index.html chama
@@ -37,8 +39,8 @@
   "use strict";
 
   var USERS = {
-    "159159": { label: "Dono",         name: "Gabriel", pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google", "usuarios"] },
-    "987654": { label: "Gerente",      name: "Daniela", pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google"] },
+    "159159": { label: "Dono",         name: "Gabriel", pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google", "bonificacao-gerencia", "usuarios"] },
+    "987654": { label: "Gerente",      name: "Daniela", pages: ["tempo-entrega", "tempo-preparo", "avaliacoes-ifood", "avaliacoes-google", "bonificacao-gerencia"] },
     "456456": { label: "RH",           name: "Larissa", pages: ["avaliacoes-ifood", "avaliacoes-google"] },
     "369369": { label: "Entregadores", name: "Camilo",  pages: ["tempo-entrega"] }
   };
